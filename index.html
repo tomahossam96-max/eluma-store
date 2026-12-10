@@ -106,12 +106,10 @@
   <!-- Center Welcome Popup Modal -->
   <div id="welcome-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#2C221E]/45 backdrop-blur-sm transition-opacity duration-300">
     <div class="relative w-full max-w-md rounded-2xl bg-[#FAF7F2] border border-[#C5A059]/60 p-7 sm:p-8 text-center shadow-2xl fade-in-up">
-      <!-- Tiny Close Button -->
       <button onclick="closeWelcomeModal()" aria-label="Close" class="absolute top-3.5 left-3.5 rtl:left-3.5 rtl:right-auto ltr:right-3.5 ltr:left-auto w-7 h-7 rounded-full flex items-center justify-center text-[#6E5D56] hover:text-[#2C221E] hover:bg-[#EFE6D5] transition text-sm">
         ×
       </button>
 
-      <!-- Minimal Gold Emblem -->
       <div class="mx-auto mb-3 w-11 h-11 rounded-full bg-[#EFE6D5]/80 border border-[#C5A059]/40 flex items-center justify-center text-[#C5A059]">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.5 3.5 4 6.2 4 9a4 4 0 11-8 0c0-2.8 1.5-5.5 4-9z" />
@@ -140,7 +138,6 @@
   <header class="sticky top-0 z-40 bg-[#FAF7F2]/92 backdrop-blur-md border-b border-[#E8DFD3]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-18">
-        <!-- Brand Identity & Compact Greeting -->
         <div class="flex items-center gap-3 sm:gap-4">
           <a href="#" class="flex items-center gap-2 group">
             <div class="w-9 h-9 rounded-full border border-[#C5A059]/60 bg-white flex items-center justify-center text-[#C5A059] group-hover:bg-[#C5A059] group-hover:text-white transition">
@@ -155,7 +152,6 @@
           </a>
         </div>
 
-        <!-- Right Controls: Admin Indicator (if logged in), Language Toggle, Cart -->
         <div class="flex items-center gap-2 sm:gap-3">
           <button id="admin-active-pill" onclick="openAdminPanel()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#C5A059]/15 border border-[#C5A059] text-xs font-medium text-[#2C221E] hover:bg-[#C5A059] hover:text-white transition">
             <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
@@ -176,7 +172,6 @@
         </div>
       </div>
 
-      <!-- Compact Category Navigation Bar -->
       <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-2.5 border-t border-[#E8DFD3]/60 text-xs sm:text-sm">
         <a href="#sec-massage-candles" class="whitespace-nowrap px-3.5 py-1.5 rounded-full bg-[#2C221E] text-white font-medium transition" data-i18n="catMassageCandles">شموع المساج</a>
         <a href="#sec-artistic-candles" class="whitespace-nowrap px-3.5 py-1.5 rounded-full bg-white border border-[#E8DFD3] text-[#2C221E] hover:border-[#C5A059] transition" data-i18n="catArtisticCandles">الشموع التشكيلية</a>
@@ -191,9 +186,7 @@
   <!-- Main Content -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-16 space-y-12">
 
-    <!-- Visual Showcase Strip & Special Boutique "Daily Ritual" Bar -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-      <!-- Visual Showcase Strip (شريط الصور التصويرية الجانبي/العلوي السريع) -->
       <div class="lg:col-span-8 luxury-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
@@ -203,12 +196,9 @@
           <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#EFE6D5]/70 text-[#6E5D56]" data-i18n="purityBadge">100% Natural • Chemical-Free • Pure Essential Oils</span>
         </div>
 
-        <div id="showcase-strip-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <!-- Rendered dynamically via JS -->
-        </div>
+        <div id="showcase-strip-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
       </div>
 
-      <!-- Special Boutique Touch: Daily Ritual Quick-Pair Widget -->
       <div class="lg:col-span-4 rounded-2xl bg-gradient-to-br from-[#2C221E] to-[#3E302A] text-[#FAF7F2] p-5 flex flex-col justify-between shadow-md border border-[#C5A059]/30">
         <div>
           <div class="flex items-center justify-between mb-2">
@@ -233,7 +223,7 @@
       </div>
     </section>
 
-    <!-- SECTION 1: شموع المساج (Massage Candles - FIRST SECTION) -->
+    <!-- SECTION 1: شموع المساج -->
     <section id="sec-massage-candles" class="scroll-mt-32">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-2 border-b border-[#E8DFD3] pb-3">
         <div>
@@ -247,7 +237,7 @@
       <div id="grid-massage-candles" class="grid grid-cols-1 lg:grid-cols-12 gap-6"></div>
     </section>
 
-    <!-- SECTION 2: الشموع التشكيلية (Artistic Candles - 6 Empty Slots for Admin) -->
+    <!-- SECTION 2: الشموع التشكيلية -->
     <section id="sec-artistic-candles" class="scroll-mt-32">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-2 border-b border-[#E8DFD3] pb-3">
         <div>
@@ -259,7 +249,7 @@
       <div id="grid-artistic-candles" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
-    <!-- SECTION 3: الشموع الأساسية (Standard Candles - 6 Empty Slots for Admin) -->
+    <!-- SECTION 3: الشموع الأساسية -->
     <section id="sec-standard-candles" class="scroll-mt-32">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-2 border-b border-[#E8DFD3] pb-3">
         <div>
@@ -271,7 +261,7 @@
       <div id="grid-standard-candles" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
-    <!-- SECTION 4: زيوت المساج (Massage Oils) -->
+    <!-- SECTION 4: زيوت المساج -->
     <section id="sec-massage-oils" class="scroll-mt-32">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-2 border-b border-[#E8DFD3] pb-3">
         <div>
@@ -285,7 +275,7 @@
       <div id="grid-massage-oils" class="grid grid-cols-1 lg:grid-cols-12 gap-6"></div>
     </section>
 
-    <!-- SECTION 5: الأدوات الخشبية (Wooden Massage Tools) -->
+    <!-- SECTION 5: الأدوات الخشبية -->
     <section id="sec-wooden-tools" class="scroll-mt-32">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-2 border-b border-[#E8DFD3] pb-3">
         <div>
@@ -297,7 +287,7 @@
       <div id="grid-wooden-tools" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
-    <!-- SECTION 6: الفواحات بالعيدان (Reed Diffusers - 3 Customizable Scents) -->
+    <!-- SECTION 6: الفواحات بالعيدان -->
     <section id="sec-reed-diffusers" class="scroll-mt-32">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-2 border-b border-[#E8DFD3] pb-3">
         <div>
@@ -313,10 +303,9 @@
 
   </main>
 
-  <!-- Luxury Footer with About, Bottom Social Icons & Tiny Admin Lock -->
+  <!-- Luxury Footer -->
   <footer class="bg-white border-t border-[#E8DFD3] pt-10 pb-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- About Section -->
       <div class="max-w-2xl mx-auto text-center mb-8">
         <span class="font-serif-brand text-2xl font-semibold text-[#2C221E] block mb-1">eluma</span>
         <h3 class="text-xs uppercase tracking-widest text-[#C5A059] font-semibold mb-2.5">About</h3>
@@ -325,11 +314,9 @@
         </p>
       </div>
 
-      <!-- Bottom Row: WhatsApp, Instagram, Facebook Rounded Icons + Discreet Admin Lock -->
       <div class="pt-6 border-t border-[#E8DFD3]/70 flex flex-col sm:flex-row items-center justify-between gap-4">
         <p class="text-xs text-[#6E5D56]">© <span id="year-span">2026</span> eluma. All rights reserved.</p>
 
-        <!-- 3 Circular Social Icons Side-by-Side -->
         <div class="flex items-center gap-3">
           <a id="social-whatsapp-link" href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-9 h-9 rounded-full border border-[#E8DFD3] bg-[#FAF7F2] text-[#2C221E] hover:bg-[#C5A059] hover:text-white hover:border-[#C5A059] flex items-center justify-center transition">
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
@@ -342,7 +329,6 @@
           </a>
         </div>
 
-        <!-- Discreet Tiny Admin Lock Button -->
         <button onclick="handleAdminLockClick()" title="Admin Access" class="w-7 h-7 rounded-full flex items-center justify-center text-[#A6978E] hover:text-[#2C221E] hover:bg-[#FAF7F2] transition">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -356,7 +342,6 @@
   <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
     <div onclick="toggleCart(false)" class="absolute inset-0 bg-[#2C221E]/40 backdrop-blur-xs"></div>
     <div class="absolute top-0 bottom-0 left-0 rtl:left-0 rtl:right-auto ltr:right-0 ltr:left-auto w-full max-w-md bg-[#FAF7F2] shadow-2xl flex flex-col border-r ltr:border-l border-[#E8DFD3]">
-      <!-- Cart Header -->
       <div class="px-5 py-4 bg-white border-b border-[#E8DFD3] flex items-center justify-between">
         <div>
           <h3 class="text-base font-bold text-[#2C221E]" data-i18n="cartDrawerTitle">سلة طلبات eluma</h3>
@@ -365,12 +350,9 @@
         <button onclick="toggleCart(false)" class="w-8 h-8 rounded-full bg-[#FAF7F2] hover:bg-[#EFE6D5] flex items-center justify-center text-[#2C221E]">×</button>
       </div>
 
-      <!-- Cart Body -->
       <div class="flex-1 overflow-y-auto p-5 space-y-5">
-        <!-- Items List -->
         <div id="cart-items-list" class="space-y-3"></div>
 
-        <!-- Gift Box Selector (Small / Medium / Large - Auto Free at 3+ items) -->
         <div id="gift-box-section" class="bg-white rounded-2xl p-4 border border-[#E8DFD3] space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-[#2C221E]" data-i18n="giftBoxTitle">علبة الهدايا (Gift Box)</span>
@@ -401,7 +383,6 @@
           </button>
         </div>
 
-        <!-- Promo Code Input -->
         <div class="bg-white rounded-2xl p-4 border border-[#E8DFD3] space-y-2">
           <label class="block text-xs font-semibold text-[#2C221E]" data-i18n="promoCodeLabel">كود الخصم</label>
           <div class="flex gap-2">
@@ -411,7 +392,6 @@
           <p id="cart-promo-feedback" class="text-[11px] text-emerald-700 hidden"></p>
         </div>
 
-        <!-- Customer & Shipping Info -->
         <div class="bg-white rounded-2xl p-4 border border-[#E8DFD3] space-y-3">
           <h4 class="text-xs font-bold text-[#2C221E]" data-i18n="shippingInfoTitle">بيانات التوصيل والدفع</h4>
 
@@ -425,7 +405,6 @@
 
           <textarea id="cust-address" rows="2" placeholder="العنوان بالتفصيل" class="w-full rounded-xl border border-[#E8DFD3] bg-[#FAF7F2] px-3 py-2 text-xs focus:outline-none focus:border-[#C5A059]"></textarea>
 
-          <!-- Payment Code Box -->
           <div id="payment-code-display-box" class="rounded-xl bg-[#FAF7F2] border border-dashed border-[#C5A059] p-3 text-xs">
             <span class="font-semibold text-[#2C221E] block mb-0.5" data-i18n="paymentCodeTitle">بيانات / كود الدفع:</span>
             <span id="checkout-payment-code" class="text-[#5A4B45]">الدفع عند الاستلام أو عبر كود الدفع المحدد من المتجر</span>
@@ -433,7 +412,6 @@
         </div>
       </div>
 
-      <!-- Cart Footer Totals & Order Submit -->
       <div class="p-5 bg-white border-t border-[#E8DFD3] space-y-3">
         <div class="space-y-1 text-xs">
           <div class="flex justify-between text-[#6E5D56]">
@@ -501,11 +479,10 @@
   <!-- Comprehensive Admin Dashboard Modal -->
   <div id="admin-dashboard-modal" class="fixed inset-0 z-50 hidden bg-[#2C221E]/60 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
     <div class="max-w-5xl mx-auto bg-[#FAF7F2] rounded-2xl border border-[#C5A059] shadow-2xl overflow-hidden my-4">
-      <!-- Admin Header -->
       <div class="bg-[#2C221E] text-[#FAF7F2] px-5 py-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-base sm:text-lg font-bold">لوحة تحكم متجر eluma</h2>
-          <p class="text-[11px] text-[#C5A059]">التعديلات محفوظة تلقائياً • العميل يتصفح ويطلب فقط</p>
+          <p class="text-[11px] text-[#C5A059]">التعديلات متزامنة سحابياً مع Firebase • العميل يتصفح ويطلب فقط</p>
         </div>
         <div class="flex items-center gap-2">
           <button onclick="exportStoreBackup()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs">نسخة احتياطية (Backup)</button>
@@ -514,7 +491,6 @@
         </div>
       </div>
 
-      <!-- Admin Tabs -->
       <div class="flex gap-1.5 overflow-x-auto bg-white px-5 py-3 border-b border-[#E8DFD3] text-xs">
         <button onclick="switchAdminTab('products')" class="admin-tab-btn px-3.5 py-1.5 rounded-full bg-[#2C221E] text-white font-medium" data-tab="products">المنتجات والشموع</button>
         <button onclick="switchAdminTab('gallery')" class="admin-tab-btn px-3.5 py-1.5 rounded-full bg-[#FAF7F2] text-[#2C221E]" data-tab="gallery">شريط الصور التصويرية</button>
@@ -524,7 +500,6 @@
         <button onclick="switchAdminTab('settings')" class="admin-tab-btn px-3.5 py-1.5 rounded-full bg-[#FAF7F2] text-[#2C221E]" data-tab="settings">التواصل وكلمة المرور</button>
       </div>
 
-      <!-- Admin Tab Content Container -->
       <div id="admin-tab-content" class="p-5 sm:p-6 max-h-[75vh] overflow-y-auto space-y-6"></div>
     </div>
   </div>
@@ -564,7 +539,7 @@
       ],
       giftBoxes: {
         freeThreshold: 3,
-        smallPrice: '', // Left blank for admin input
+        smallPrice: '',
         mediumPrice: '',
         largePrice: ''
       },
@@ -574,7 +549,6 @@
         { id: 's3', title: 'طقس الاسترخاء والهدوء', img: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=500&q=80' },
         { id: 's4', title: 'فواحات العيدان المنزلية', img: 'https://images.unsplash.com/photo-1616401784845-180882ba9ba8?auto=format&fit=crop&w=500&q=80' }
       ],
-      // 1. Massage Candles (6 Essential Oil Scents + Unscented, NO container description)
       massageCandle: {
         nameAr: 'شمعة المساج الطبيعية',
         nameEn: '100% Natural Massage Candle',
@@ -645,7 +619,6 @@
           }
         ]
       },
-      // 2. Artistic Candles (6 empty slots + 6 configurable scents)
       artisticCandleScents: ['الرائحة 1', 'الرائحة 2', 'الرائحة 3', 'الرائحة 4', 'الرائحة 5', 'الرائحة 6'],
       artisticCandles: Array.from({ length: 6 }, (_, i) => ({
         id: `art-${i + 1}`,
@@ -655,7 +628,6 @@
         img: '',
         inStock: true
       })),
-      // 3. Standard Candles (6 empty slots + 6 configurable scents)
       standardCandleScents: ['الرائحة 1', 'الرائحة 2', 'الرائحة 3', 'الرائحة 4', 'الرائحة 5', 'الرائحة 6'],
       standardCandles: Array.from({ length: 6 }, (_, i) => ({
         id: `std-${i + 1}`,
@@ -665,7 +637,6 @@
         img: '',
         inStock: true
       })),
-      // 4. Massage Oils (6 types + Unscented)
       massageOil: {
         nameAr: 'زيت المساج الطبيعي',
         nameEn: '100% Natural Massage Oil',
@@ -735,7 +706,6 @@
           }
         ]
       },
-      // 5. Wooden Tools
       woodenTools: [
         {
           id: 'wt-1',
@@ -768,7 +738,6 @@
           inStock: true
         }
       ],
-      // 6. Reed Diffusers (3 blank scent slots for admin)
       reedDiffuser: {
         nameAr: 'فواحة eluma بالعيدان الخشبية',
         nameEn: 'eluma Glass Reed Diffuser',
@@ -776,19 +745,58 @@
         descEn: 'Elegant glass reed diffuser that gently fills your home with balanced, lasting tranquility (Relaxation & Calming) using a 100% natural, chemical-free formula.',
         price: 320,
         img: 'https://images.unsplash.com/photo-1616401784845-180882ba9ba8?auto=format&fit=crop&w=700&q=80',
-        scents: ['', '', ''], // 3 empty slots for admin to fill
+        scents: ['', '', ''],
         inStock: true
       },
       orders: []
     };
+
+    function normalizeState(raw) {
+      const base = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      if (!raw || typeof raw !== 'object') return base;
+
+      return {
+        ...base,
+        ...raw,
+        adminCredentials: { ...base.adminCredentials, ...(raw.adminCredentials || {}) },
+        welcomePopup: { ...base.welcomePopup, ...(raw.welcomePopup || {}) },
+        social: { ...base.social, ...(raw.social || {}) },
+        giftBoxes: { ...base.giftBoxes, ...(raw.giftBoxes || {}) },
+        massageCandle: {
+          ...base.massageCandle,
+          ...(raw.massageCandle || {}),
+          sizes: Array.isArray(raw.massageCandle?.sizes) ? raw.massageCandle.sizes : base.massageCandle.sizes,
+          scents: Array.isArray(raw.massageCandle?.scents) ? raw.massageCandle.scents : base.massageCandle.scents
+        },
+        artisticCandleScents: Array.isArray(raw.artisticCandleScents) ? raw.artisticCandleScents : base.artisticCandleScents,
+        artisticCandles: Array.isArray(raw.artisticCandles) ? raw.artisticCandles : base.artisticCandles,
+        standardCandleScents: Array.isArray(raw.standardCandleScents) ? raw.standardCandleScents : base.standardCandleScents,
+        standardCandles: Array.isArray(raw.standardCandles) ? raw.standardCandles : base.standardCandles,
+        massageOil: {
+          ...base.massageOil,
+          ...(raw.massageOil || {}),
+          sizes: Array.isArray(raw.massageOil?.sizes) ? raw.massageOil.sizes : base.massageOil.sizes,
+          scents: Array.isArray(raw.massageOil?.scents) ? raw.massageOil.scents : base.massageOil.scents
+        },
+        woodenTools: Array.isArray(raw.woodenTools) ? raw.woodenTools : base.woodenTools,
+        reedDiffuser: {
+          ...base.reedDiffuser,
+          ...(raw.reedDiffuser || {}),
+          scents: Array.isArray(raw.reedDiffuser?.scents) ? raw.reedDiffuser.scents : base.reedDiffuser.scents
+        },
+        showcaseStrip: Array.isArray(raw.showcaseStrip) ? raw.showcaseStrip : base.showcaseStrip,
+        governorates: Array.isArray(raw.governorates) ? raw.governorates : base.governorates,
+        orders: Array.isArray(raw.orders) ? raw.orders : []
+      };
+    }
 
     let storeState = loadState();
     let cartState = loadCart();
     let currentLang = 'ar';
     let isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
     let currentAdminTab = 'products';
+    let suppressNextCloudSync = false;
 
-    // Selected interactive choices on product cards
     let selectedMCSize = storeState.massageCandle.sizes[0].id;
     let selectedMCScent = storeState.massageCandle.scents[0].id;
     let selectedMOSize = storeState.massageOil.sizes[0].id;
@@ -798,7 +806,7 @@
     function loadState() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) return JSON.parse(saved);
+        if (saved) return normalizeState(JSON.parse(saved));
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
     }
@@ -807,8 +815,24 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(storeState));
       } catch (e) {
-        showToast('تنبيه: مساحة التخزين ممتلئة، يفضل استخدام روابط صور أو تصغير حجم الصورة.');
+        showToast('تنبيه: مساحة التخزين المحلية ممتلئة، يفضل استخدام روابط صور أو تصغير حجم الصورة.');
       }
+
+      if (typeof window.pushStoreStateToFirebase === 'function') {
+        suppressNextCloudSync = true;
+        window.pushStoreStateToFirebase(storeState);
+        setTimeout(() => { suppressNextCloudSync = false; }, 1200);
+      }
+    }
+
+    function applyCloudState(cloudData) {
+      if (suppressNextCloudSync) return;
+      if (!cloudData || typeof cloudData !== 'object') return;
+      storeState = normalizeState(cloudData);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(storeState));
+      } catch (e) {}
+      renderAll();
     }
 
     function loadCart() {
@@ -923,7 +947,6 @@
       `).join('');
     }
 
-    // 1. Massage Candles Renderer
     function renderMassageCandles() {
       const mc = storeState.massageCandle;
       const activeSize = mc.sizes.find(s => s.id === selectedMCSize) || mc.sizes[0];
@@ -951,7 +974,6 @@
         </div>
 
         <div class="lg:col-span-7 luxury-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5">
-          <!-- Size Selector -->
           <div>
             <label class="block text-xs font-bold text-[#2C221E] mb-2">${currentLang === 'ar' ? '1. اختاري الحجم:' : '1. Choose Size:'}</label>
             <div class="flex flex-wrap gap-2">
@@ -967,7 +989,6 @@
             </div>
           </div>
 
-          <!-- 6 Essential Oil Scents + Unscented -->
           <div>
             <label class="block text-xs font-bold text-[#2C221E] mb-2">${currentLang === 'ar' ? '2. اختاري الزيت العطري الطبيعي (100% Essential Oil):' : '2. Choose Pure Essential Oil Scent:'}</label>
             <div class="flex flex-wrap gap-2">
@@ -983,7 +1004,6 @@
             </div>
           </div>
 
-          <!-- Dynamic Benefit Box -->
           <div class="rounded-xl bg-[#FAF7F2] border border-[#C5A059]/40 p-4">
             <span class="text-[11px] font-bold text-[#C5A059] block mb-1">
               ${currentLang === 'ar' ? `وظيفة وفوائد ${activeScent.nameAr}:` : `Benefits of ${activeScent.nameEn}:`}
@@ -1013,7 +1033,6 @@
       });
     }
 
-    // 2 & 3. Artistic & Standard Candles (6 Slots each, empty fields editable by Admin)
     function renderEmptySlotCandles(type) {
       const list = type === 'artistic' ? storeState.artisticCandles : storeState.standardCandles;
       const scents = type === 'artistic' ? storeState.artisticCandleScents : storeState.standardCandleScents;
@@ -1041,7 +1060,6 @@
                 </div>
                 <p class="text-xs text-[#6E5D56] leading-relaxed">${displayDesc}</p>
 
-                <!-- 6 Scent Selector -->
                 <div class="pt-1">
                   <label class="block text-[11px] font-semibold text-[#2C221E] mb-1">اختاري الرائحة (Essential Oil):</label>
                   <select id="scent-${item.id}" class="w-full rounded-xl border border-[#E8DFD3] bg-[#FAF7F2] px-2.5 py-1.5 text-xs focus:outline-none focus:border-[#C5A059]">
@@ -1081,7 +1099,6 @@
       });
     }
 
-    // 4. Massage Oils Renderer
     function renderMassageOils() {
       const mo = storeState.massageOil;
       const activeSize = mo.sizes.find(s => s.id === selectedMOSize) || mo.sizes[0];
@@ -1167,7 +1184,6 @@
       });
     }
 
-    // 5. Wooden Tools Renderer
     function renderWoodenTools() {
       const container = document.getElementById('grid-wooden-tools');
       container.innerHTML = storeState.woodenTools.map(tool => `
@@ -1198,7 +1214,6 @@
       `).join('');
     }
 
-    // 6. Reed Diffusers Renderer (3 Admin-defined Scent Slots)
     function renderReedDiffusers() {
       const rd = storeState.reedDiffuser;
       const container = document.getElementById('grid-reed-diffusers');
@@ -1272,7 +1287,7 @@
     }
 
     // =========================================================================
-    // CART, GIFT BOX (AUTO FREE AT 3+ ITEMS) & CHECKOUT LOGIC
+    // CART, GIFT BOX & CHECKOUT LOGIC
     // =========================================================================
     function addToCart(product) {
       const existing = cartState.items.find(i => i.uid === product.uid);
@@ -1354,7 +1369,6 @@
       const threshold = Number(storeState.giftBoxes.freeThreshold) || 3;
       const isFreeBoxUnlocked = totalItems >= threshold;
 
-      // Render Cart Items
       const listEl = document.getElementById('cart-items-list');
       if (cartState.items.length === 0) {
         listEl.innerHTML = `<div class="text-center py-8 bg-white rounded-2xl border border-[#E8DFD3] text-xs text-[#6E5D56]">سلة الطلبات فارغة حالياً — اختاري منتجاتكِ المفضلة من المتجر.</div>`;
@@ -1375,7 +1389,6 @@
         `).join('');
       }
 
-      // Gift Box Section Logic
       const statusBadge = document.getElementById('gift-box-status-badge');
       const helperText = document.getElementById('gift-box-helper');
       const clearBtn = document.getElementById('clear-box-btn');
@@ -1398,7 +1411,6 @@
         const isSelected = cartState.giftBox === sz;
 
         if (isFreeBoxUnlocked) {
-          // Prices disappear/disabled so user gets it For Free
           priceSpan.textContent = 'For Free';
           priceSpan.className = 'block text-[11px] font-bold text-emerald-700 mt-0.5';
           btn.disabled = false;
@@ -1426,10 +1438,8 @@
       if (cartState.giftBox) clearBtn.classList.remove('hidden');
       else clearBtn.classList.add('hidden');
 
-      // Payment Code Text
       document.getElementById('checkout-payment-code').textContent = storeState.paymentCodeText;
 
-      // Calculations
       const subtotal = cartState.items.reduce((sum, i) => sum + i.price * i.qty, 0);
       let discount = 0;
       if (cartState.appliedPromo && subtotal > 0) {
@@ -1502,7 +1512,6 @@
         total: totalText
       };
 
-      // Save to Admin Orders Log
       storeState.orders.unshift(orderRecord);
       saveState();
 
@@ -1531,7 +1540,7 @@
     }
 
     // =========================================================================
-    // LANGUAGE TOGGLE (ARABIC RTL <-> ENGLISH LTR)
+    // LANGUAGE TOGGLE
     // =========================================================================
     function toggleLanguage() {
       currentLang = currentLang === 'ar' ? 'en' : 'ar';
@@ -1650,7 +1659,6 @@
 
       if (tab === 'products') {
         container.innerHTML = `
-          <!-- Massage Candle Prices & Stock -->
           <div class="bg-white p-4 rounded-2xl border border-[#E8DFD3] space-y-3">
             <h3 class="text-sm font-bold text-[#2C221E]">1. شموع المساج (الأسعار، الصورة، وتوفر الروائح)</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1672,7 +1680,6 @@
             </div>
           </div>
 
-          <!-- Artistic Candles (6 Slots) -->
           <div class="bg-white p-4 rounded-2xl border border-[#E8DFD3] space-y-3">
             <h3 class="text-sm font-bold text-[#2C221E]">2. الشموع التشكيلية (6 شموع + 6 روائح)</h3>
             <div class="grid grid-cols-2 sm:grid-cols-6 gap-2">
@@ -1693,7 +1700,6 @@
             </div>
           </div>
 
-          <!-- Standard Candles (6 Slots) -->
           <div class="bg-white p-4 rounded-2xl border border-[#E8DFD3] space-y-3">
             <h3 class="text-sm font-bold text-[#2C221E]">3. الشموع الأساسية (6 شموع + 6 روائح)</h3>
             <div class="grid grid-cols-2 sm:grid-cols-6 gap-2">
@@ -1714,7 +1720,6 @@
             </div>
           </div>
 
-          <!-- Reed Diffuser 3 Scents & Price -->
           <div class="bg-white p-4 rounded-2xl border border-[#E8DFD3] space-y-3">
             <h3 class="text-sm font-bold text-[#2C221E]">6. الفواحات بالعيدان (السعر + 3 روائح)</h3>
             <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
@@ -1887,10 +1892,52 @@
       renderAll();
       initWelcomePopup();
 
-      // Support ?admin=eluma URL parameter as well as discreet footer lock
       const params = new URLSearchParams(window.location.search);
       if (params.get('admin') === 'eluma') {
         handleAdminLockClick();
+      }
+    });
+  </script>
+
+  <!-- Firebase Realtime Database Cloud Sync -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyArnGSS4QI2XnV9DY3Etl29luYXL_M-foc",
+      authDomain: "eluma-store.firebaseapp.com",
+      databaseURL: "https://eluma-store-default-rtdb.firebaseio.com",
+      projectId: "eluma-store",
+      storageBucket: "eluma-store.firebasestorage.app",
+      messagingSenderId: "742649259602",
+      appId: "1:742649259602:web:e10209febe76dbc82da18b",
+      measurementId: "G-FK23120QFM"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    try { getAnalytics(app); } catch (e) {}
+
+    const db = getDatabase(app);
+    const storeRef = ref(db, "eluma/storeState");
+
+    window.pushStoreStateToFirebase = async function(latestState) {
+      try {
+        await set(storeRef, latestState);
+      } catch (err) {
+        console.error("Firebase sync error:", err);
+      }
+    };
+
+    onValue(storeRef, (snapshot) => {
+      const val = snapshot.val();
+      if (val) {
+        if (typeof window.applyCloudState === "function") {
+          window.applyCloudState(val);
+        }
+      } else if (typeof window.pushStoreStateToFirebase === "function" && window.storeState) {
+        window.pushStoreStateToFirebase(window.storeState);
       }
     });
   </script>
