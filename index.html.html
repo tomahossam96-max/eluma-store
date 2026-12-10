@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eluma | إيلوما — Modern Luxury Spa & Aromatherapy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-alabaster: #FAF7F2;
+      --bg-card: #FFFFFF;
+      --text-espresso: #2C221E;
+      --text-muted: #6E5D56;
+      --gold-accent: #C5A059;
+      --gold-soft: #EFE6D5;
+      --border-warm: #E8DFD3;
+    }
+
+    body {
+      background-color: var(--bg-alabaster);
+      color: var(--text-espresso);
+      font-family: 'Cairo', 'Inter', sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    .font-serif-brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D8C7B2;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C5A059;
+    }
+
+    .luxury-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .luxury-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px -10px rgba(44, 34, 30, 0.08);
+      border-color: var(--gold-accent);
+    }
+
+    .gold-btn {
+      background-color: #2C221E;
+      color: #FAF7F2;
+      border: 1px solid #2C221E;
+      transition: all 0.25s ease;
+    }
+    .gold-btn:hover {
+      background-color: #C5A059;
+      border-color: #C5A059;
+      color: #FFFFFF;
+    }
+
+    .gold-outline-btn {
+      background-color: transparent;
+      color: #2C221E;
+      border: 1px solid #C5A059;
+      transition: all 0.25s ease;
+    }
+    .gold-outline-btn:hover {
+      background-color: #C5A059;
+      color: #FFFFFF;
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#C5A059]/20 selection:text-[#2C221E]">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 left-5 right-5 sm:left-auto sm:right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Center Welcome Popup Modal -->
+  <div id="welcome-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#2C221E]/45 backdrop-blur-sm transition-opacity duration-300">
+    <div class="relative w-full max-w-md rounded-2xl bg-[#FAF7F2] border border-[#C5A059]/60 p-7 sm:p-8 text-center shadow-2xl fade-in-up">
+      <!-- Tiny Close Button -->
+      <button onclick="closeWelcomeModal()" aria-label="Close" class="absolute top-3.5 left-3.5 rtl:left-3.5 rtl:right-auto ltr:right-3.5 ltr:left-auto w-7 h-7 rounded-full flex items-center justify-center text-[#6E5D56] hover:text-[#2C221E] hover:bg-[#EFE6D5] transition text-sm">
+        ×
+      </button>
+
+      <!-- Minimal Gold Emblem -->
+      <div class="mx-auto mb-3 w-11 h-11 rounded-full bg-[#EFE6D5]/80 border border-[#C5A059]/40 flex items-center justify-center text-[#C5A059]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.5 3.5 4 6.2 4 9a4 4 0 11-8 0c0-2.8 1.5-5.5 4-9z" />
+        </svg>
+      </div>
+
+      <h2 id="welcome-modal-title" class="text-xl sm:text-2xl font-semibold text-[#2C221E] mb-2.5">
+        أهلاً بكِ في عالم eluma
+      </h2>
+      <p id="welcome-modal-body" class="text-sm sm:text-base text-[#5A4B45] leading-relaxed mb-5">
+        يسعدنا انضمامكِ إلينا — استمتعي بخصم <span id="welcome-discount-badge" class="font-bold text-[#C5A059]">15%</span> على أول طلب لكِ باستخدام كود الترحيب.
+      </p>
+
+      <div class="flex items-center justify-center gap-2 bg-white border border-dashed border-[#C5A059] rounded-xl py-2.5 px-4 mb-5">
+        <span class="text-xs text-[#6E5D56]" data-i18n="promoCodeLabel">كود الترحيب:</span>
+        <span id="welcome-code-display" class="font-mono font-semibold tracking-wider text-sm text-[#2C221E]">ELUMA15</span>
+      </div>
+
+      <button onclick="applyWelcomePromo()" class="w-full py-3 px-5 rounded-xl gold-btn text-sm font-medium shadow-sm">
+        <span data-i18n="claimOfferBtn">تفعيل الخصم وتصفح المنتجات</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Compact Luxury Top Header -->
+  <header class="sticky top-0 z-40 bg-[#FAF7F2]/92 backdrop-blur-md border-b border-[#E8DFD3]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-18">
+        <!-- Brand Identity & Compact Greeting -->
+        <div class="flex items-center gap-3 sm:gap-4">
+          <a href="#" class="flex items-center gap-2 group">
+            <div class="w-9 h-9 rounded-full border border-[#C5A059]/60 bg-white flex items-center justify-center text-[#C5A059] group-hover:bg-[#C5A059] group-hover:text-white transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.5 3.5 4 6.2 4 9a4 4 0 11-8 0c0-2.8 1.5-5.5 4-9z" />
+              </svg>
+            </div>
+            <div>
+              <span class="font-serif-brand text-2xl sm:text-3xl font-semibold tracking-wide text-[#2C221E] leading-none block">eluma</span>
+              <span id="header-greeting" class="text-[11px] sm:text-xs text-[#6E5D56] block mt-0.5">أهلاً بكِ في عالم eluma</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Right Controls: Admin Indicator (if logged in), Language Toggle, Cart -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="admin-active-pill" onclick="openAdminPanel()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#C5A059]/15 border border-[#C5A059] text-xs font-medium text-[#2C221E] hover:bg-[#C5A059] hover:text-white transition">
+            <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+            <span data-i18n="adminPanelBtn">إدارة المتجر</span>
+          </button>
+
+          <button onclick="toggleLanguage()" class="px-3 py-1.5 rounded-full border border-[#E8DFD3] bg-white text-xs font-medium text-[#2C221E] hover:border-[#C5A059] transition">
+            <span id="lang-toggle-label">EN</span>
+          </button>
+
+          <button onclick="toggleCart(true)" class="relative flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#2C221E] text-[#FAF7F2] hover:bg-[#C5A059] transition text-xs sm:text-sm font-medium shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="hidden sm:inline" data-i18n="cartTitle">السلة</span>
+            <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[#C5A059] text-white text-[11px] font-bold">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact Category Navigation Bar -->
+      <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-2.5 border-t border-[#E8DFD3]/60 text-xs sm:text-sm">
+        <a href="#sec-massage-candles" class="whitespace-nowrap px-3.5 py-1.5 rounded-full bg-[#2C221E] text-white font-medium transition" data-i18n="catMassageCandles">شموع المساج</a>
+        <a href="#sec-artistic-candles" class="whitespace-nowrap px-3.5 py-1.5 rounded-full bg-white border border-[#E8DFD3] text-[#2C221E] hover:border-[#C5A059] transition" data-i18n="catArtisticCandles">الشموع التشكيلية</a>
+        <a href="#sec-standard-candles" class="whitespace-nowrap px-3.5 py-1.5 rounded-full bg-white border border-[#E8DFD3] text-[#2C221E] hover:border-[#C5A059] transition" data-i18n="catStandardCandles">الشموع الأساسية</a>
+        <a href="#sec-massage-oils" class="whitespace-nowrap px-3.5 py-1.5 rounded-full bg-white border border-[#E8DFD3] text-[#2C221E] hover:border-[#C5A059] transition" data-i18n="catMassageOils">زيوت المساج</a>
+        <a href="#sec-wooden-tools" class="whitespace-nowrap px-3.5 py-1.5 rounded-full bg-white border border-[#E8DFD3] text-[#2C221E] hover:border-[#C5A059] transition" data-i18n="catWoodenTools">الأدوات الخشبية</a>
+        <a href="#sec-reed-diffusers" class="whitespace-nowrap px-3.5 py-1.5 rounded-full bg-white border border-[#E8DFD3] text-[#2C221E] hover:border-[#C5A059] transition" data-i18n="catReedDiffusers">الفواحات بالعيدان</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-16 space-y-12">
+
+    <!-- Visual Showcase Strip & Special Boutique "Daily Ritual" Bar -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <!-- Visual Showcase Strip (شريط الصور التصويرية الجانبي/العلوي السريع) -->
+      <div class="lg:col-span-8 luxury-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-5 rounded-full bg-[#C5A059]"></span>
+            <h2 class="text-sm sm:text-base font-semibold text-[#2C221E]" data-i18n="galleryStripTitle">لقطات من عالم eluma</h2>
+          </div>
+          <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#EFE6D5]/70 text-[#6E5D56]" data-i18n="purityBadge">100% Natural • Chemical-Free • Pure Essential Oils</span>
+        </div>
+
+        <div id="showcase-strip-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Special Boutique Touch: Daily Ritual Quick-Pair Widget -->
+      <div class="lg:col-span-4 rounded-2xl bg-gradient-to-br from-[#2C221E] to-[#3E302A] text-[#FAF7F2] p-5 flex flex-col justify-between shadow-md border border-[#C5A059]/30">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] uppercase tracking-widest text-[#C5A059] font-semibold" data-i18n="ritualTag">Eluma Boutique Ritual</span>
+            <span class="text-[11px] bg-[#C5A059]/20 text-[#EFE6D5] px-2.5 py-0.5 rounded-full" data-i18n="freeBoxHint">3 قطع = بوكس مجاني</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-semibold mb-1.5" data-i18n="ritualTitle">نسّقي طقسكِ الهادئ في خطوة</h3>
+          <p class="text-xs text-[#E8DFD3]/85 leading-relaxed mb-4" data-i18n="ritualDesc">
+            اختاري أي 3 منتجات من مجموعاتنا الطبيعية لتحصلي تلقائياً على علبة هدايا eluma مجاناً (For Free) داخل السلة.
+          </p>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between text-xs bg-white/10 rounded-xl px-3.5 py-2.5">
+            <span data-i18n="ritualProgressLabel">تقدمكِ نحو البوكس المجاني:</span>
+            <span id="ritual-counter-text" class="font-bold text-[#C5A059]">0 / 3</span>
+          </div>
+          <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
+            <div id="ritual-progress-bar" class="h-full bg-[#C5A059] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: شموع المساج (Massage Candles - FIRST SECTION) -->
+    <section id="sec-massage-candles" class="scroll-mt-32">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-2 border-b border-[#E8DFD3] pb-3">
+        <div>
+          <span class="text-xs font-medium text-[#C5A059]" data-i18n="sec1Subtitle">01 • 100% Natural & Chemical-Free</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#2C221E]" data-i18n="catMassageCandles">شموع المساج</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-[#6E5D56] max-w-xl" data-i18n="massageCandleIntro">
+          شمع مساج طبيعي 100% خالٍ تماماً من أي مواد كيميائية؛ يذوب ليتحول إلى قوام دافئ يغذي البشرة وينعمها ويسهل التدليك مع زيوت عطرية نقية (100% Pure Essential Oils).
+        </p>
+      </div>
+      <div id="grid-massage-candles" class="grid grid-cols-1 lg:grid-cols-12 gap-6"></div>
+    </section>
+
+    <!-- SECTION 2: الشموع التشكيلية (Artistic Candles - 6 Empty Slots for Admin) -->
+    <section id="sec-artistic-candles" class="scroll-mt-32">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-2 border-b border-[#E8DFD3] pb-3">
+        <div>
+          <span class="text-xs font-medium text-[#C5A059]">02 • 100% Natural • Chemical-Free • Pure Essential Oils</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#2C221E]" data-i18n="catArtisticCandles">الشموع التشكيلية</h2>
+        </div>
+        <p class="text-xs text-[#6E5D56]" data-i18n="candlesNaturalNote">مصنوعة يدوياً من مكونات طبيعية 100% بدون أي كيماويات وبزيوت عطرية نقية.</p>
+      </div>
+      <div id="grid-artistic-candles" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- SECTION 3: الشموع الأساسية (Standard Candles - 6 Empty Slots for Admin) -->
+    <section id="sec-standard-candles" class="scroll-mt-32">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-2 border-b border-[#E8DFD3] pb-3">
+        <div>
+          <span class="text-xs font-medium text-[#C5A059]">03 • 100% Natural • Chemical-Free • Pure Essential Oils</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#2C221E]" data-i18n="catStandardCandles">الشموع الأساسية</h2>
+        </div>
+        <p class="text-xs text-[#6E5D56]" data-i18n="candlesNaturalNote">مصنوعة يدوياً من مكونات طبيعية 100% بدون أي كيماويات وبزيوت عطرية نقية.</p>
+      </div>
+      <div id="grid-standard-candles" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- SECTION 4: زيوت المساج (Massage Oils) -->
+    <section id="sec-massage-oils" class="scroll-mt-32">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-2 border-b border-[#E8DFD3] pb-3">
+        <div>
+          <span class="text-xs font-medium text-[#C5A059]" data-i18n="sec4Subtitle">04 • 100% Pure Essential Oils</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#2C221E]" data-i18n="catMassageOils">زيوت المساج</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-[#6E5D56] max-w-xl" data-i18n="massageOilIntro">
+          زيوت مساج طبيعية 100% خالية من أي مواد كيميائية، معززة بزيوت عطرية نقية (Essential Oils) لترطيب عميق وراحة للجسم والبشرة.
+        </p>
+      </div>
+      <div id="grid-massage-oils" class="grid grid-cols-1 lg:grid-cols-12 gap-6"></div>
+    </section>
+
+    <!-- SECTION 5: الأدوات الخشبية (Wooden Massage Tools) -->
+    <section id="sec-wooden-tools" class="scroll-mt-32">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-2 border-b border-[#E8DFD3] pb-3">
+        <div>
+          <span class="text-xs font-medium text-[#C5A059]" data-i18n="sec5Subtitle">05 • Natural Wood Therapy</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#2C221E]" data-i18n="catWoodenTools">الأدوات الخشبية</h2>
+        </div>
+        <p class="text-xs text-[#6E5D56]" data-i18n="woodenToolsIntro">أدوات مساج خشبية طبيعية مصممة لتحفيز الدورة الدموية وإرخاء العضلات.</p>
+      </div>
+      <div id="grid-wooden-tools" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- SECTION 6: الفواحات بالعيدان (Reed Diffusers - 3 Customizable Scents) -->
+    <section id="sec-reed-diffusers" class="scroll-mt-32">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-2 border-b border-[#E8DFD3] pb-3">
+        <div>
+          <span class="text-xs font-medium text-[#C5A059]" data-i18n="sec6Subtitle">06 • Home Relaxation & Calming</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#2C221E]" data-i18n="catReedDiffusers">الفواحات بالعيدان</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-[#6E5D56] max-w-xl" data-i18n="diffuserIntro">
+          فواحة زجاجية أنيقة بالعيدان الخشبية تمنح منزلكِ أجواءً مستمرة من الهدوء والسكينة (Relaxation & Calming) بتركيبة طبيعية نقية خالية من الكيماويات.
+        </p>
+      </div>
+      <div id="grid-reed-diffusers" class="grid grid-cols-1 lg:grid-cols-12 gap-6"></div>
+    </section>
+
+  </main>
+
+  <!-- Luxury Footer with About, Bottom Social Icons & Tiny Admin Lock -->
+  <footer class="bg-white border-t border-[#E8DFD3] pt-10 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- About Section -->
+      <div class="max-w-2xl mx-auto text-center mb-8">
+        <span class="font-serif-brand text-2xl font-semibold text-[#2C221E] block mb-1">eluma</span>
+        <h3 class="text-xs uppercase tracking-widest text-[#C5A059] font-semibold mb-2.5">About</h3>
+        <p id="footer-about-text" class="text-xs sm:text-sm text-[#6E5D56] leading-relaxed">
+          في عالم eluma نؤمن بأن العناية بالذات طقس هادئ يستحق النقاء التام؛ لذلك نقدم منتجات طبيعية 100% خالية من أي مواد كيميائية ومعززة بالزيوت العطرية النقية (Essential Oils) لتمنحكِ تجربة استرخاء متكاملة.
+        </p>
+      </div>
+
+      <!-- Bottom Row: WhatsApp, Instagram, Facebook Rounded Icons + Discreet Admin Lock -->
+      <div class="pt-6 border-t border-[#E8DFD3]/70 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-[#6E5D56]">© <span id="year-span">2026</span> eluma. All rights reserved.</p>
+
+        <!-- 3 Circular Social Icons Side-by-Side -->
+        <div class="flex items-center gap-3">
+          <a id="social-whatsapp-link" href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-9 h-9 rounded-full border border-[#E8DFD3] bg-[#FAF7F2] text-[#2C221E] hover:bg-[#C5A059] hover:text-white hover:border-[#C5A059] flex items-center justify-center transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+          </a>
+          <a id="social-instagram-link" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="w-9 h-9 rounded-full border border-[#E8DFD3] bg-[#FAF7F2] text-[#2C221E] hover:bg-[#C5A059] hover:text-white hover:border-[#C5A059] flex items-center justify-center transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a id="social-facebook-link" href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="w-9 h-9 rounded-full border border-[#E8DFD3] bg-[#FAF7F2] text-[#2C221E] hover:bg-[#C5A059] hover:text-white hover:border-[#C5A059] flex items-center justify-center transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+          </a>
+        </div>
+
+        <!-- Discreet Tiny Admin Lock Button -->
+        <button onclick="handleAdminLockClick()" title="Admin Access" class="w-7 h-7 rounded-full flex items-center justify-center text-[#A6978E] hover:text-[#2C221E] hover:bg-[#FAF7F2] transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-[#2C221E]/40 backdrop-blur-xs"></div>
+    <div class="absolute top-0 bottom-0 left-0 rtl:left-0 rtl:right-auto ltr:right-0 ltr:left-auto w-full max-w-md bg-[#FAF7F2] shadow-2xl flex flex-col border-r ltr:border-l border-[#E8DFD3]">
+      <!-- Cart Header -->
+      <div class="px-5 py-4 bg-white border-b border-[#E8DFD3] flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-[#2C221E]" data-i18n="cartDrawerTitle">سلة طلبات eluma</h3>
+          <p class="text-[11px] text-[#6E5D56]" data-i18n="deliveryTimeNote">مدة التوصيل: من 3 إلى 5 أيام عمل</p>
+        </div>
+        <button onclick="toggleCart(false)" class="w-8 h-8 rounded-full bg-[#FAF7F2] hover:bg-[#EFE6D5] flex items-center justify-center text-[#2C221E]">×</button>
+      </div>
+
+      <!-- Cart Body -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <!-- Items List -->
+        <div id="cart-items-list" class="space-y-3"></div>
+
+        <!-- Gift Box Selector (Small / Medium / Large - Auto Free at 3+ items) -->
+        <div id="gift-box-section" class="bg-white rounded-2xl p-4 border border-[#E8DFD3] space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-[#2C221E]" data-i18n="giftBoxTitle">علبة الهدايا (Gift Box)</span>
+            <span id="gift-box-status-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#EFE6D5] text-[#2C221E] font-medium">
+              اختياري
+            </span>
+          </div>
+          <p id="gift-box-helper" class="text-[11px] text-[#6E5D56]">
+            أضيفي 3 منتجات للحصول على البوكس مجاناً (For Free).
+          </p>
+
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <button type="button" onclick="selectGiftBox('small')" id="box-btn-small" class="box-option-btn rounded-xl border border-[#E8DFD3] p-2.5 text-center transition">
+              <span class="block text-xs font-semibold">Small</span>
+              <span id="box-price-small" class="block text-[11px] text-[#6E5D56] mt-0.5">—</span>
+            </button>
+            <button type="button" onclick="selectGiftBox('medium')" id="box-btn-medium" class="box-option-btn rounded-xl border border-[#E8DFD3] p-2.5 text-center transition">
+              <span class="block text-xs font-semibold">Medium</span>
+              <span id="box-price-medium" class="block text-[11px] text-[#6E5D56] mt-0.5">—</span>
+            </button>
+            <button type="button" onclick="selectGiftBox('large')" id="box-btn-large" class="box-option-btn rounded-xl border border-[#E8DFD3] p-2.5 text-center transition">
+              <span class="block text-xs font-semibold">Large</span>
+              <span id="box-price-large" class="block text-[11px] text-[#6E5D56] mt-0.5">—</span>
+            </button>
+          </div>
+          <button type="button" onclick="selectGiftBox(null)" id="clear-box-btn" class="hidden text-[11px] text-[#6E5D56] underline hover:text-[#2C221E]">
+            إلغاء اختيار البوكس
+          </button>
+        </div>
+
+        <!-- Promo Code Input -->
+        <div class="bg-white rounded-2xl p-4 border border-[#E8DFD3] space-y-2">
+          <label class="block text-xs font-semibold text-[#2C221E]" data-i18n="promoCodeLabel">كود الخصم</label>
+          <div class="flex gap-2">
+            <input id="cart-promo-input" type="text" placeholder="ELUMA15" class="flex-1 rounded-xl border border-[#E8DFD3] bg-[#FAF7F2] px-3 py-2 text-xs uppercase focus:outline-none focus:border-[#C5A059]" />
+            <button type="button" onclick="applyCartPromo()" class="px-4 py-2 rounded-xl gold-outline-btn text-xs font-semibold" data-i18n="applyBtn">تطبيق</button>
+          </div>
+          <p id="cart-promo-feedback" class="text-[11px] text-emerald-700 hidden"></p>
+        </div>
+
+        <!-- Customer & Shipping Info -->
+        <div class="bg-white rounded-2xl p-4 border border-[#E8DFD3] space-y-3">
+          <h4 class="text-xs font-bold text-[#2C221E]" data-i18n="shippingInfoTitle">بيانات التوصيل والدفع</h4>
+
+          <input id="cust-name" type="text" placeholder="الاسم بالكامل" class="w-full rounded-xl border border-[#E8DFD3] bg-[#FAF7F2] px-3 py-2 text-xs focus:outline-none focus:border-[#C5A059]" />
+          <input id="cust-phone" type="tel" placeholder="رقم الموبايل / واتساب" class="w-full rounded-xl border border-[#E8DFD3] bg-[#FAF7F2] px-3 py-2 text-xs focus:outline-none focus:border-[#C5A059]" />
+
+          <div>
+            <label class="block text-[11px] text-[#6E5D56] mb-1" data-i18n="selectGovLabel">المحافظة</label>
+            <select id="cust-gov" onchange="renderCart()" class="w-full rounded-xl border border-[#E8DFD3] bg-[#FAF7F2] px-3 py-2 text-xs focus:outline-none focus:border-[#C5A059]"></select>
+          </div>
+
+          <textarea id="cust-address" rows="2" placeholder="العنوان بالتفصيل" class="w-full rounded-xl border border-[#E8DFD3] bg-[#FAF7F2] px-3 py-2 text-xs focus:outline-none focus:border-[#C5A059]"></textarea>
+
+          <!-- Payment Code Box -->
+          <div id="payment-code-display-box" class="rounded-xl bg-[#FAF7F2] border border-dashed border-[#C5A059] p-3 text-xs">
+            <span class="font-semibold text-[#2C221E] block mb-0.5" data-i18n="paymentCodeTitle">بيانات / كود الدفع:</span>
+            <span id="checkout-payment-code" class="text-[#5A4B45]">الدفع عند الاستلام أو عبر كود الدفع المحدد من المتجر</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cart Footer Totals & Order Submit -->
+      <div class="p-5 bg-white border-t border-[#E8DFD3] space-y-3">
+        <div class="space-y-1 text-xs">
+          <div class="flex justify-between text-[#6E5D56]">
+            <span data-i18n="subtotalLabel">المجموع الفرعي:</span>
+            <span id="cart-subtotal">0 EGP</span>
+          </div>
+          <div id="cart-discount-row" class="hidden justify-between text-emerald-700 font-medium">
+            <span data-i18n="discountLabel">الخصم:</span>
+            <span id="cart-discount-val">- 0 EGP</span>
+          </div>
+          <div class="flex justify-between text-[#6E5D56]">
+            <span data-i18n="boxFeeLabel">علبة الهدايا:</span>
+            <span id="cart-box-val">0 EGP</span>
+          </div>
+          <div class="flex justify-between text-[#6E5D56]">
+            <span data-i18n="shippingFeeLabel">الشحن (3 - 5 أيام):</span>
+            <span id="cart-shipping-val">0 EGP</span>
+          </div>
+          <div class="flex justify-between text-sm font-bold text-[#2C221E] pt-2 border-t border-[#E8DFD3]">
+            <span data-i18n="totalLabel">الإجمالي النهائي:</span>
+            <span id="cart-total">0 EGP</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button onclick="submitOrder('gmail')" class="py-2.5 px-3 rounded-xl gold-btn text-xs font-semibold flex items-center justify-center gap-1.5">
+            <span>إرسال الطلب (Gmail)</span>
+          </button>
+          <button onclick="submitOrder('whatsapp')" class="py-2.5 px-3 rounded-xl gold-outline-btn text-xs font-semibold flex items-center justify-center gap-1.5">
+            <span>تأكيد عبر واتساب</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#2C221E]/80 backdrop-blur-xs p-4">
+    <div class="relative max-w-2xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" class="absolute top-3 left-3 w-8 h-8 rounded-full bg-white/90 text-[#2C221E] flex items-center justify-center shadow">×</button>
+      <img id="lightbox-img" src="" alt="Preview" class="w-full max-h-[75vh] object-contain bg-[#FAF7F2]" />
+      <p id="lightbox-caption" class="p-3.5 text-center text-xs sm:text-sm font-medium text-[#2C221E]"></p>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#2C221E]/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 border border-[#C5A059]/50 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-[#2C221E]">دخول إدارة متجر eluma</h3>
+        <button onclick="closeAdminLogin()" class="text-[#6E5D56] hover:text-[#2C221E]">×</button>
+      </div>
+      <p class="text-xs text-[#6E5D56]">أدخلي اسم المستخدم وكلمة المرور للتحكم في المنتجات والأسعار والعروض.</p>
+      <div class="space-y-3">
+        <input id="login-username" type="text" placeholder="اسم المستخدم (Username)" class="w-full rounded-xl border border-[#E8DFD3] bg-[#FAF7F2] px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#C5A059]" />
+        <input id="login-password" type="password" placeholder="كلمة المرور (Password)" class="w-full rounded-xl border border-[#E8DFD3] bg-[#FAF7F2] px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#C5A059]" />
+      </div>
+      <p class="text-[11px] text-[#8A7970] bg-[#FAF7F2] p-2 rounded-lg border border-[#E8DFD3]">
+        بيانات الدخول الافتراضية للمعاينة: <span class="font-mono font-semibold text-[#2C221E]">eluma</span> / <span class="font-mono font-semibold text-[#2C221E]">eluma2026</span> (يمكنكِ تغييرها من الداخل).
+      </p>
+      <button onclick="attemptAdminLogin()" class="w-full py-2.5 rounded-xl gold-btn text-xs font-semibold">تسجيل الدخول</button>
+    </div>
+  </div>
+
+  <!-- Comprehensive Admin Dashboard Modal -->
+  <div id="admin-dashboard-modal" class="fixed inset-0 z-50 hidden bg-[#2C221E]/60 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-5xl mx-auto bg-[#FAF7F2] rounded-2xl border border-[#C5A059] shadow-2xl overflow-hidden my-4">
+      <!-- Admin Header -->
+      <div class="bg-[#2C221E] text-[#FAF7F2] px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">لوحة تحكم متجر eluma</h2>
+          <p class="text-[11px] text-[#C5A059]">التعديلات محفوظة تلقائياً • العميل يتصفح ويطلب فقط</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="exportStoreBackup()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs">نسخة احتياطية (Backup)</button>
+          <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg bg-rose-600/80 hover:bg-rose-600 text-xs">تسجيل خروج</button>
+          <button onclick="closeAdminPanel()" class="px-3 py-1.5 rounded-lg bg-[#C5A059] text-white text-xs font-semibold">معاينة المتجر</button>
+        </div>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="flex gap-1.5 overflow-x-auto bg-white px-5 py-3 border-b border-[#E8DFD3] text-xs">
+        <button onclick="switchAdminTab('products')" class="admin-tab-btn px-3.5 py-1.5 rounded-full bg-[#2C221E] text-white font-medium" data-tab="products">المنتجات والشموع</button>
+        <button onclick="switchAdminTab('gallery')" class="admin-tab-btn px-3.5 py-1.5 rounded-full bg-[#FAF7F2] text-[#2C221E]" data-tab="gallery">شريط الصور التصويرية</button>
+        <button onclick="switchAdminTab('promo')" class="admin-tab-btn px-3.5 py-1.5 rounded-full bg-[#FAF7F2] text-[#2C221E]" data-tab="promo">الخصم والبوكسات</button>
+        <button onclick="switchAdminTab('shipping')" class="admin-tab-btn px-3.5 py-1.5 rounded-full bg-[#FAF7F2] text-[#2C221E]" data-tab="shipping">المحافظات والدفع</button>
+        <button onclick="switchAdminTab('orders')" class="admin-tab-btn px-3.5 py-1.5 rounded-full bg-[#FAF7F2] text-[#2C221E]" data-tab="orders">الطلبات الواردة</button>
+        <button onclick="switchAdminTab('settings')" class="admin-tab-btn px-3.5 py-1.5 rounded-full bg-[#FAF7F2] text-[#2C221E]" data-tab="settings">التواصل وكلمة المرور</button>
+      </div>
+
+      <!-- Admin Tab Content Container -->
+      <div id="admin-tab-content" class="p-5 sm:p-6 max-h-[75vh] overflow-y-auto space-y-6"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // INITIAL STORE STATE (CLEAN ARCHITECTURE FOR ELUMA)
+    // =========================================================================
+    const STORAGE_KEY = 'eluma_luxury_store_v1';
+    const CART_KEY = 'eluma_luxury_cart_v1';
+    const ADMIN_SESSION_KEY = 'eluma_admin_logged_in';
+
+    const DEFAULT_STATE = {
+      adminCredentials: {
+        username: 'eluma',
+        password: 'eluma2026'
+      },
+      welcomePopup: {
+        enabled: true,
+        discountPercent: 15,
+        promoCode: 'ELUMA15',
+        titleAr: 'أهلاً بكِ في عالم eluma',
+        bodyAr: 'يسعدنا انضمامكِ إلينا — استمتعي بخصم 15% على أول طلب لكِ باستخدام كود الترحيب.'
+      },
+      aboutText: 'في عالم eluma نؤمن بأن العناية بالذات طقس هادئ يستحق النقاء التام؛ لذلك نقدم منتجات طبيعية 100% خالية من أي مواد كيميائية ومعززة بالزيوت العطرية النقية (Essential Oils) لتمنحكِ تجربة استرخاء متكاملة.',
+      social: {
+        whatsapp: '201000000000',
+        instagram: 'https://instagram.com',
+        facebook: 'https://facebook.com',
+        adminEmail: 'eluma.store@gmail.com'
+      },
+      paymentCodeText: 'فودافون كاش / إنستاباي: 01000000000 (أو الدفع عند الاستلام)',
+      governorates: [
+        { id: 'cairo', nameAr: 'القاهرة', nameEn: 'Cairo', fee: 60 },
+        { id: 'giza', nameAr: 'الجيزة', nameEn: 'Giza', fee: 60 },
+        { id: 'alex', nameAr: 'الإسكندرية', nameEn: 'Alexandria', fee: 75 }
+      ],
+      giftBoxes: {
+        freeThreshold: 3,
+        smallPrice: '', // Left blank for admin input
+        mediumPrice: '',
+        largePrice: ''
+      },
+      showcaseStrip: [
+        { id: 's1', title: 'شموع المساج الطبيعية', img: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=500&q=80' },
+        { id: 's2', title: 'الزيوت العطرية النقية', img: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=500&q=80' },
+        { id: 's3', title: 'طقس الاسترخاء والهدوء', img: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=500&q=80' },
+        { id: 's4', title: 'فواحات العيدان المنزلية', img: 'https://images.unsplash.com/photo-1616401784845-180882ba9ba8?auto=format&fit=crop&w=500&q=80' }
+      ],
+      // 1. Massage Candles (6 Essential Oil Scents + Unscented, NO container description)
+      massageCandle: {
+        nameAr: 'شمعة المساج الطبيعية',
+        nameEn: '100% Natural Massage Candle',
+        baseDescAr: 'تركيبة شمعية طبيعية 100% خالية تماماً من أي مواد كيميائية؛ تذوب بلطف لتتحول إلى بلسم دافئ يغذي البشرة، يمنحها نعومة فائقة، ويسهل حركة التدليك بفضل الزيوت العطرية النقية (100% Essential Oils).',
+        baseDescEn: '100% Natural, chemical-free wax that melts into a warm, skin-nourishing balm enriched with 100% Pure Essential Oils for effortless massage.',
+        img: 'https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=700&q=80',
+        sizes: [
+          { id: 'mc-50', label: '50 ml', price: 220, inStock: true },
+          { id: 'mc-100', label: '100 ml', price: 350, inStock: true },
+          { id: 'mc-200', label: '200 ml', price: 540, inStock: true }
+        ],
+        scents: [
+          {
+            id: 'lavender',
+            nameAr: 'لافندر (Essential Oil)',
+            nameEn: 'Lavender (Essential Oil)',
+            benefitAr: 'زيت عطري طبيعي 100% يساعد على تهدئة الأعصاب، تخفيف التوتر، وتهيئة الجسم للاسترخاء العميق.',
+            benefitEn: '100% Pure Essential Oil that calms nerves, relieves tension, and prepares the body for deep relaxation.',
+            inStock: true
+          },
+          {
+            id: 'vanilla',
+            nameAr: 'فانيليا (Essential Oil)',
+            nameEn: 'Vanilla (Essential Oil)',
+            benefitAr: 'زيت عطري طبيعي 100% يمنح إحساساً دافئاً ومريحاً يهدئ المزاج ويضفي نعومة لطيفة على البشرة.',
+            benefitEn: '100% Pure Essential Oil offering a warm, comforting sensation that soothes mood and softens skin.',
+            inStock: true
+          },
+          {
+            id: 'coconut',
+            nameAr: 'كوكوت / جوز الهند (Natural Extract)',
+            nameEn: 'Coconut (Natural Extract)',
+            benefitAr: 'مستخلص طبيعي 100% خالٍ من الكيماويات يعزز الشعور بالراحة والصفاء ويزيد نعومة جلسة المساج.',
+            benefitEn: '100% Natural chemical-free extract enhancing comfort, serenity, and silky smoothness.',
+            inStock: true
+          },
+          {
+            id: 'tangerine',
+            nameAr: 'يوسفي (Essential Oil)',
+            nameEn: 'Tangerine (Essential Oil)',
+            benefitAr: 'زيت عطري طبيعي 100% يمنح انتعاشاً لطيفاً يجدد الطاقة الذهنية ويحسن المزاج بشكل طبيعي.',
+            benefitEn: '100% Pure Essential Oil delivering gentle freshness that renews mental energy and uplifts mood.',
+            inStock: true
+          },
+          {
+            id: 'amber',
+            nameAr: 'عنبر (Essential Oil)',
+            nameEn: 'Amber (Essential Oil)',
+            benefitAr: 'زيت عطري طبيعي 100% يضفي عمقاً دافئاً وهادئاً يساعد على الاسترخاء التام.',
+            benefitEn: '100% Pure Essential Oil adding warm, tranquil depth for complete relaxation.',
+            inStock: true
+          },
+          {
+            id: 'jasmine',
+            nameAr: 'فل وياسمين (Essential Oils)',
+            nameEn: 'Jasmine & Arabian Jasmine (Essential Oils)',
+            benefitAr: 'مزيج زيوت عطرية طبيعية 100% يهدئ الذهن ويعزز الشعور بالسكينة والانتعاش الرقيق.',
+            benefitEn: '100% Pure Essential Oils blend that quiets the mind and promotes delicate serenity.',
+            inStock: true
+          },
+          {
+            id: 'unscented',
+            nameAr: 'بدون رائحة (Unscented)',
+            nameEn: 'Unscented (100% Pure)',
+            benefitAr: 'تركيبة شمعية طبيعية 100% خالية تماماً من أي زيوت عطرية أو مواد كيميائية، مثالية للبشرة الحساسة.',
+            benefitEn: '100% Natural wax formula completely free of essential oils or chemicals, ideal for sensitive skin.',
+            inStock: true
+          }
+        ]
+      },
+      // 2. Artistic Candles (6 empty slots + 6 configurable scents)
+      artisticCandleScents: ['الرائحة 1', 'الرائحة 2', 'الرائحة 3', 'الرائحة 4', 'الرائحة 5', 'الرائحة 6'],
+      artisticCandles: Array.from({ length: 6 }, (_, i) => ({
+        id: `art-${i + 1}`,
+        name: '',
+        description: '',
+        price: '',
+        img: '',
+        inStock: true
+      })),
+      // 3. Standard Candles (6 empty slots + 6 configurable scents)
+      standardCandleScents: ['الرائحة 1', 'الرائحة 2', 'الرائحة 3', 'الرائحة 4', 'الرائحة 5', 'الرائحة 6'],
+      standardCandles: Array.from({ length: 6 }, (_, i) => ({
+        id: `std-${i + 1}`,
+        name: '',
+        description: '',
+        price: '',
+        img: '',
+        inStock: true
+      })),
+      // 4. Massage Oils (6 types + Unscented)
+      massageOil: {
+        nameAr: 'زيت المساج الطبيعي',
+        nameEn: '100% Natural Massage Oil',
+        baseDescAr: 'زيوت مساج طبيعية 100% خالية من أي مواد كيميائية، معززة بزيوت عطرية نقية (Pure Essential Oils) لامتصاص مثالي وتغذية آمنة للجسم.',
+        baseDescEn: '100% Natural, chemical-free massage oils infused with Pure Essential Oils for deep nourishment.',
+        img: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=700&q=80',
+        sizes: [
+          { id: 'mo-100', label: '100 ml', price: 240, inStock: true },
+          { id: 'mo-200', label: '200 ml', price: 390, inStock: true }
+        ],
+        scents: [
+          {
+            id: 'oil-lavender',
+            nameAr: 'لافندر (Essential Oil)',
+            nameEn: 'Lavender (Essential Oil)',
+            benefitAr: 'زيت عطري طبيعي 100% لإرخاء العضلات المشدودة وتهدئة الجسم بعد الإجهاد.',
+            benefitEn: '100% Pure Essential Oil to relax tight muscles and soothe the body after stress.',
+            inStock: true
+          },
+          {
+            id: 'oil-vanilla',
+            nameAr: 'فانيليا (Essential Oil)',
+            nameEn: 'Vanilla (Essential Oil)',
+            benefitAr: 'زيت عطري طبيعي 100% يمنح البشرة ترطيباً ناعماً وإحساساً دافئاً ومريحاً أثناء التدليك.',
+            benefitEn: '100% Pure Essential Oil giving soft hydration and a warm comforting feel during massage.',
+            inStock: true
+          },
+          {
+            id: 'oil-coconut',
+            nameAr: 'كوكوت / جوز الهند (Natural Oil)',
+            nameEn: 'Coconut (Natural Oil)',
+            benefitAr: 'زيت طبيعي 100% خالٍ من الكيماويات لترطيب عميق وانزلاق سلس ومريح على البشرة.',
+            benefitEn: '100% Natural chemical-free oil for deep hydration and smooth glide on skin.',
+            inStock: true
+          },
+          {
+            id: 'oil-eucalyptus',
+            nameAr: 'إيكاليبتوس (Essential Oil)',
+            nameEn: 'Eucalyptus (Essential Oil)',
+            benefitAr: 'زيت عطري طبيعي 100% يمنح انتعاشاً فورياً وراحة للعضلات المرهقة بشكل طبيعي.',
+            benefitEn: '100% Pure Essential Oil providing instant freshness and natural relief for tired muscles.',
+            inStock: true
+          },
+          {
+            id: 'oil-strawberry',
+            nameAr: 'فراولة (Natural Extract)',
+            nameEn: 'Strawberry (Natural Extract)',
+            benefitAr: 'مستخلص طبيعي 100% خالٍ من الكيماويات يمنح البشرة لمسة ناعمة ورائحة منعشة مبهجة.',
+            benefitEn: '100% Natural chemical-free extract imparting a silky touch and uplifting fruity aroma.',
+            inStock: true
+          },
+          {
+            id: 'oil-amber-jasmine',
+            nameAr: 'عنبر / فل وياسمين (Essential Oils)',
+            nameEn: 'Amber & Jasmine (Essential Oils)',
+            benefitAr: 'زيوت عطرية طبيعية 100% تجمع بين الدفء العميق والنعومة الزهرية لتهدئة الجسم والبشرة.',
+            benefitEn: '100% Pure Essential Oils blending warm depth and floral softness to calm body and skin.',
+            inStock: true
+          },
+          {
+            id: 'oil-unscented',
+            nameAr: 'بدون رائحة (Unscented)',
+            nameEn: 'Unscented (100% Pure)',
+            benefitAr: 'زيت مساج طبيعي 100% نقي وخالٍ من أي عطور أو مواد كيميائية.',
+            benefitEn: '100% Pure natural massage oil completely free of fragrance or chemicals.',
+            inStock: true
+          }
+        ]
+      },
+      // 5. Wooden Tools
+      woodenTools: [
+        {
+          id: 'wt-1',
+          nameAr: 'أداة المساج الخشبية المتعرجة (Zigzag)',
+          nameEn: 'Wooden Zigzag Massager',
+          functionAr: 'تساعد على تنشيط الدورة الدموية، فك شد العضلات العميق، وتحسين مرونة الجلد بطريقة طبيعية.',
+          functionEn: 'Stimulates blood circulation, releases deep muscle tension, and enhances skin elasticity.',
+          price: 180,
+          img: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=600&q=80',
+          inStock: true
+        },
+        {
+          id: 'wt-2',
+          nameAr: 'رولر التدليك الخشبي للجسم',
+          nameEn: 'Wooden Body Massage Roller',
+          functionAr: 'يساهم في تصريف السوائل المحتبسة، تخفيف إرهاق الساقين والظهر، وتعزيز الاسترخاء بعد يوم طويل.',
+          functionEn: 'Supports lymphatic drainage, eases leg and back fatigue, and promotes relaxation.',
+          price: 210,
+          img: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80',
+          inStock: true
+        },
+        {
+          id: 'wt-3',
+          nameAr: 'أداة النحت الخشبية المنحنية',
+          nameEn: 'Contoured Wooden Sculpting Tool',
+          functionAr: 'مصممة لتحديد ونحت القوام بلطف، وتوزيع زيوت المساج الطبيعية بفعالية على الجسم.',
+          functionEn: 'Designed for gentle body contouring and even distribution of natural massage oils.',
+          price: 195,
+          img: 'https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=600&q=80',
+          inStock: true
+        }
+      ],
+      // 6. Reed Diffusers (3 blank scent slots for admin)
+      reedDiffuser: {
+        nameAr: 'فواحة eluma بالعيدان الخشبية',
+        nameEn: 'eluma Glass Reed Diffuser',
+        descAr: 'فواحة زجاجية أنيقة مزودة بعيدان خشبية تنشر العطر بهدوء وتوازن في أرجاء المنزل، لتمنحكِ أجواءً مستمرة من الاسترخاء والسكينة (Relaxation & Calming) بتركيبة طبيعية 100% خالية من أي مواد كيميائية.',
+        descEn: 'Elegant glass reed diffuser that gently fills your home with balanced, lasting tranquility (Relaxation & Calming) using a 100% natural, chemical-free formula.',
+        price: 320,
+        img: 'https://images.unsplash.com/photo-1616401784845-180882ba9ba8?auto=format&fit=crop&w=700&q=80',
+        scents: ['', '', ''], // 3 empty slots for admin to fill
+        inStock: true
+      },
+      orders: []
+    };
+
+    let storeState = loadState();
+    let cartState = loadCart();
+    let currentLang = 'ar';
+    let isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+    let currentAdminTab = 'products';
+
+    // Selected interactive choices on product cards
+    let selectedMCSize = storeState.massageCandle.sizes[0].id;
+    let selectedMCScent = storeState.massageCandle.scents[0].id;
+    let selectedMOSize = storeState.massageOil.sizes[0].id;
+    let selectedMOScent = storeState.massageOil.scents[0].id;
+    let selectedDiffuserScentIdx = 0;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(storeState));
+      } catch (e) {
+        showToast('تنبيه: مساحة التخزين ممتلئة، يفضل استخدام روابط صور أو تصغير حجم الصورة.');
+      }
+    }
+
+    function loadCart() {
+      try {
+        const saved = localStorage.getItem(CART_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return { items: [], giftBox: null, appliedPromo: null };
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(CART_KEY, JSON.stringify(cartState));
+      } catch (e) {}
+      updateRitualProgress();
+    }
+
+    // =========================================================================
+    // TOAST & LIGHTBOX
+    // =========================================================================
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto bg-[#2C221E] text-[#FAF7F2] border border-[#C5A059] px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm flex items-center gap-2.5 fade-in-up';
+      el.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#C5A059] shrink-0"></span><span>${message}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    function openLightbox(src, caption) {
+      if (!src) return;
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption || '';
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // WELCOME POPUP LOGIC
+    // =========================================================================
+    function initWelcomePopup() {
+      const seen = sessionStorage.getItem('eluma_welcome_seen');
+      if (storeState.welcomePopup.enabled && !seen) {
+        document.getElementById('welcome-modal-title').textContent = storeState.welcomePopup.titleAr;
+        document.getElementById('welcome-discount-badge').textContent = `${storeState.welcomePopup.discountPercent}%`;
+        document.getElementById('welcome-code-display').textContent = storeState.welcomePopup.promoCode;
+        const modal = document.getElementById('welcome-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeWelcomeModal() {
+      sessionStorage.setItem('eluma_welcome_seen', 'true');
+      const modal = document.getElementById('welcome-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function applyWelcomePromo() {
+      cartState.appliedPromo = {
+        code: storeState.welcomePopup.promoCode,
+        percent: Number(storeState.welcomePopup.discountPercent) || 15
+      };
+      saveCart();
+      closeWelcomeModal();
+      showToast(`تم تفعيل كود الخصم (${cartState.appliedPromo.code}) بنسبة ${cartState.appliedPromo.percent}% في سلتكِ`);
+      renderCart();
+    }
+
+    // =========================================================================
+    // RENDERING STOREFRONT SECTIONS
+    // =========================================================================
+    function renderAll() {
+      document.getElementById('footer-about-text').textContent = storeState.aboutText;
+      document.getElementById('social-whatsapp-link').href = `https://wa.me/${storeState.social.whatsapp.replace(/[^0-9]/g, '')}`;
+      document.getElementById('social-instagram-link').href = storeState.social.instagram || '#';
+      document.getElementById('social-facebook-link').href = storeState.social.facebook || '#';
+
+      renderShowcaseStrip();
+      renderMassageCandles();
+      renderEmptySlotCandles('artistic');
+      renderEmptySlotCandles('standard');
+      renderMassageOils();
+      renderWoodenTools();
+      renderReedDiffusers();
+      populateGovernorates();
+      renderCart();
+      updateAdminUIState();
+    }
+
+    function renderShowcaseStrip() {
+      const grid = document.getElementById('showcase-strip-grid');
+      grid.innerHTML = storeState.showcaseStrip.map(item => `
+        <div onclick="openLightbox('${item.img}', '${item.title}')" class="group relative aspect-square rounded-xl overflow-hidden border border-[#E8DFD3] cursor-pointer bg-[#FAF7F2]">
+          <img src="${item.img}" alt="${item.title}" onerror="this.src='https://placehold.co/400x400/FAF7F2/2C221E?text=eluma'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#2C221E]/75 via-[#2C221E]/25 to-transparent p-2">
+            <span class="text-[11px] font-medium text-white block truncate">${item.title}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 1. Massage Candles Renderer
+    function renderMassageCandles() {
+      const mc = storeState.massageCandle;
+      const activeSize = mc.sizes.find(s => s.id === selectedMCSize) || mc.sizes[0];
+      const activeScent = mc.scents.find(s => s.id === selectedMCScent) || mc.scents[0];
+      const container = document.getElementById('grid-massage-candles');
+
+      container.innerHTML = `
+        <div class="lg:col-span-5 luxury-card rounded-2xl overflow-hidden flex flex-col">
+          <div onclick="openLightbox('${mc.img}', '${currentLang === 'ar' ? mc.nameAr : mc.nameEn}')" class="relative aspect-[4/3] bg-[#FAF7F2] cursor-pointer overflow-hidden">
+            <img src="${mc.img}" alt="${mc.nameAr}" onerror="this.src='https://placehold.co/600x450/FAF7F2/2C221E?text=eluma+Massage+Candle'" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-xs text-[11px] font-semibold text-[#2C221E] border border-[#C5A059]/40">
+              100% Natural • Chemical-Free
+            </span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-[#2C221E] mb-2">${currentLang === 'ar' ? mc.nameAr : mc.nameEn}</h3>
+              <p class="text-xs sm:text-sm text-[#5A4B45] leading-relaxed">${currentLang === 'ar' ? mc.baseDescAr : mc.baseDescEn}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-[#E8DFD3] flex items-center justify-between">
+              <span class="text-xs text-[#6E5D56]">${currentLang === 'ar' ? 'السعر حسب الحجم:' : 'Price by size:'}</span>
+              <span class="text-lg font-bold text-[#C5A059]">${activeSize.price} EGP</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 luxury-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5">
+          <!-- Size Selector -->
+          <div>
+            <label class="block text-xs font-bold text-[#2C221E] mb-2">${currentLang === 'ar' ? '1. اختاري الحجم:' : '1. Choose Size:'}</label>
+            <div class="flex flex-wrap gap-2">
+              ${mc.sizes.map(sz => `
+                <button type="button" ${!sz.inStock ? 'disabled' : ''} onclick="selectedMCSize='${sz.id}'; renderMassageCandles();"
+                  class="px-4 py-2 rounded-xl text-xs font-semibold border transition ${
+                    !sz.inStock ? 'opacity-40 cursor-not-allowed bg-gray-100 border-gray-200' :
+                    sz.id === activeSize.id ? 'bg-[#2C221E] text-white border-[#2C221E]' : 'bg-[#FAF7F2] text-[#2C221E] border-[#E8DFD3] hover:border-[#C5A059]'
+                  }">
+                  ${sz.label} — ${sz.price} EGP ${!sz.inStock ? '(غير متوفر)' : ''}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- 6 Essential Oil Scents + Unscented -->
+          <div>
+            <label class="block text-xs font-bold text-[#2C221E] mb-2">${currentLang === 'ar' ? '2. اختاري الزيت العطري الطبيعي (100% Essential Oil):' : '2. Choose Pure Essential Oil Scent:'}</label>
+            <div class="flex flex-wrap gap-2">
+              ${mc.scents.map(sc => `
+                <button type="button" ${!sc.inStock ? 'disabled' : ''} onclick="selectedMCScent='${sc.id}'; renderMassageCandles();"
+                  class="px-3 py-1.5 rounded-full text-xs font-medium border transition ${
+                    !sc.inStock ? 'opacity-40 cursor-not-allowed line-through' :
+                    sc.id === activeScent.id ? 'bg-[#C5A059] text-white border-[#C5A059] shadow-xs' : 'bg-white text-[#2C221E] border-[#E8DFD3] hover:border-[#C5A059]'
+                  }">
+                  ${currentLang === 'ar' ? sc.nameAr : sc.nameEn}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Dynamic Benefit Box -->
+          <div class="rounded-xl bg-[#FAF7F2] border border-[#C5A059]/40 p-4">
+            <span class="text-[11px] font-bold text-[#C5A059] block mb-1">
+              ${currentLang === 'ar' ? `وظيفة وفوائد ${activeScent.nameAr}:` : `Benefits of ${activeScent.nameEn}:`}
+            </span>
+            <p class="text-xs sm:text-sm text-[#2C221E] leading-relaxed">
+              ${currentLang === 'ar' ? activeScent.benefitAr : activeScent.benefitEn}
+            </p>
+          </div>
+
+          <button type="button" onclick="addMassageCandleToCart()" class="w-full py-3 rounded-xl gold-btn text-xs sm:text-sm font-semibold">
+            ${currentLang === 'ar' ? `إضافة للسلة (${activeSize.label} • ${activeScent.nameAr}) — ${activeSize.price} EGP` : `Add to Cart — ${activeSize.price} EGP`}
+          </button>
+        </div>
+      `;
+    }
+
+    function addMassageCandleToCart() {
+      const mc = storeState.massageCandle;
+      const sz = mc.sizes.find(s => s.id === selectedMCSize) || mc.sizes[0];
+      const sc = mc.scents.find(s => s.id === selectedMCScent) || mc.scents[0];
+      if (!sz.inStock || !sc.inStock) return;
+      addToCart({
+        uid: `mc-${sz.id}-${sc.id}`,
+        title: `${mc.nameAr} (${sz.label})`,
+        variant: sc.nameAr,
+        price: Number(sz.price)
+      });
+    }
+
+    // 2 & 3. Artistic & Standard Candles (6 Slots each, empty fields editable by Admin)
+    function renderEmptySlotCandles(type) {
+      const list = type === 'artistic' ? storeState.artisticCandles : storeState.standardCandles;
+      const scents = type === 'artistic' ? storeState.artisticCandleScents : storeState.standardCandleScents;
+      const container = document.getElementById(type === 'artistic' ? 'grid-artistic-candles' : 'grid-standard-candles');
+
+      container.innerHTML = list.map((item, idx) => {
+        const displayName = item.name.trim() || (type === 'artistic' ? `شمعة تشكيلية #${idx + 1}` : `شمعة أساسية #${idx + 1}`);
+        const displayDesc = item.description.trim() || 'شمعة طبيعية 100% خالية من الكيماويات ومصنوعة بزيوت عطرية نقية (Pure Essential Oils).';
+        const hasPrice = item.price !== '' && !isNaN(Number(item.price)) && Number(item.price) > 0;
+        const imgSrc = item.img || 'https://placehold.co/500x400/FAF7F2/C5A059?text=eluma+Natural+Candle';
+
+        return `
+          <div class="luxury-card rounded-2xl overflow-hidden flex flex-col justify-between">
+            <div>
+              <div onclick="openLightbox('${imgSrc}', '${displayName}')" class="relative aspect-[4/3] bg-[#FAF7F2] cursor-pointer overflow-hidden">
+                <img src="${imgSrc}" alt="${displayName}" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+                <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-white/90 text-[10px] font-semibold text-[#2C221E] border border-[#C5A059]/40">
+                  100% Natural • Chemical-Free
+                </span>
+              </div>
+              <div class="p-4 space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-sm sm:text-base font-bold text-[#2C221E]">${displayName}</h3>
+                  <span class="text-sm font-bold text-[#C5A059] shrink-0">${hasPrice ? `${item.price} EGP` : 'يُحدد السعر'}</span>
+                </div>
+                <p class="text-xs text-[#6E5D56] leading-relaxed">${displayDesc}</p>
+
+                <!-- 6 Scent Selector -->
+                <div class="pt-1">
+                  <label class="block text-[11px] font-semibold text-[#2C221E] mb-1">اختاري الرائحة (Essential Oil):</label>
+                  <select id="scent-${item.id}" class="w-full rounded-xl border border-[#E8DFD3] bg-[#FAF7F2] px-2.5 py-1.5 text-xs focus:outline-none focus:border-[#C5A059]">
+                    ${scents.map(s => `<option value="${s}">${s}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 pt-0">
+              <button type="button" ${!hasPrice || !item.inStock ? 'disabled' : ''}
+                onclick="addSlotCandleToCart('${type}', ${idx})"
+                class="w-full py-2.5 rounded-xl text-xs font-semibold transition ${
+                  !hasPrice || !item.inStock
+                    ? 'bg-[#EFE6D5]/60 text-[#8A7970] cursor-not-allowed'
+                    : 'gold-btn'
+                }">
+                ${!item.inStock ? 'غير متوفر حالياً' : hasPrice ? `إضافة للسلة — ${item.price} EGP` : 'قريباً (بانتظار تحديد السعر)'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addSlotCandleToCart(type, idx) {
+      const list = type === 'artistic' ? storeState.artisticCandles : storeState.standardCandles;
+      const item = list[idx];
+      const scentEl = document.getElementById(`scent-${item.id}`);
+      const chosenScent = scentEl ? scentEl.value : '';
+      const title = item.name.trim() || (type === 'artistic' ? `شمعة تشكيلية #${idx + 1}` : `شمعة أساسية #${idx + 1}`);
+      addToCart({
+        uid: `${item.id}-${chosenScent}`,
+        title,
+        variant: chosenScent,
+        price: Number(item.price)
+      });
+    }
+
+    // 4. Massage Oils Renderer
+    function renderMassageOils() {
+      const mo = storeState.massageOil;
+      const activeSize = mo.sizes.find(s => s.id === selectedMOSize) || mo.sizes[0];
+      const activeScent = mo.scents.find(s => s.id === selectedMOScent) || mo.scents[0];
+      const container = document.getElementById('grid-massage-oils');
+
+      container.innerHTML = `
+        <div class="lg:col-span-5 luxury-card rounded-2xl overflow-hidden flex flex-col">
+          <div onclick="openLightbox('${mo.img}', '${mo.nameAr}')" class="relative aspect-[4/3] bg-[#FAF7F2] cursor-pointer overflow-hidden">
+            <img src="${mo.img}" alt="${mo.nameAr}" onerror="this.src='https://placehold.co/600x450/FAF7F2/2C221E?text=eluma+Massage+Oil'" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/90 text-[11px] font-semibold text-[#2C221E] border border-[#C5A059]/40">
+              100% Pure Essential Oils
+            </span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-[#2C221E] mb-2">${currentLang === 'ar' ? mo.nameAr : mo.nameEn}</h3>
+              <p class="text-xs sm:text-sm text-[#5A4B45] leading-relaxed">${currentLang === 'ar' ? mo.baseDescAr : mo.baseDescEn}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-[#E8DFD3] flex items-center justify-between">
+              <span class="text-xs text-[#6E5D56]">${currentLang === 'ar' ? 'السعر:' : 'Price:'}</span>
+              <span class="text-lg font-bold text-[#C5A059]">${activeSize.price} EGP</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 luxury-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5">
+          <div>
+            <label class="block text-xs font-bold text-[#2C221E] mb-2">${currentLang === 'ar' ? '1. اختاري الحجم:' : '1. Choose Size:'}</label>
+            <div class="flex flex-wrap gap-2">
+              ${mo.sizes.map(sz => `
+                <button type="button" ${!sz.inStock ? 'disabled' : ''} onclick="selectedMOSize='${sz.id}'; renderMassageOils();"
+                  class="px-4 py-2 rounded-xl text-xs font-semibold border transition ${
+                    !sz.inStock ? 'opacity-40 cursor-not-allowed' :
+                    sz.id === activeSize.id ? 'bg-[#2C221E] text-white border-[#2C221E]' : 'bg-[#FAF7F2] text-[#2C221E] border-[#E8DFD3] hover:border-[#C5A059]'
+                  }">
+                  ${sz.label} — ${sz.price} EGP
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-[#2C221E] mb-2">${currentLang === 'ar' ? '2. اختاري نوع الزيت العطري (Essential Oil):' : '2. Choose Essential Oil Type:'}</label>
+            <div class="flex flex-wrap gap-2">
+              ${mo.scents.map(sc => `
+                <button type="button" ${!sc.inStock ? 'disabled' : ''} onclick="selectedMOScent='${sc.id}'; renderMassageOils();"
+                  class="px-3 py-1.5 rounded-full text-xs font-medium border transition ${
+                    !sc.inStock ? 'opacity-40 cursor-not-allowed line-through' :
+                    sc.id === activeScent.id ? 'bg-[#C5A059] text-white border-[#C5A059]' : 'bg-white text-[#2C221E] border-[#E8DFD3] hover:border-[#C5A059]'
+                  }">
+                  ${currentLang === 'ar' ? sc.nameAr : sc.nameEn}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-[#FAF7F2] border border-[#C5A059]/40 p-4">
+            <span class="text-[11px] font-bold text-[#C5A059] block mb-1">
+              ${currentLang === 'ar' ? `فوائد زيت المساج بـ ${activeScent.nameAr} للجسم:` : `Body Benefits of ${activeScent.nameEn}:`}
+            </span>
+            <p class="text-xs sm:text-sm text-[#2C221E] leading-relaxed">
+              ${currentLang === 'ar' ? activeScent.benefitAr : activeScent.benefitEn}
+            </p>
+          </div>
+
+          <button type="button" onclick="addMassageOilToCart()" class="w-full py-3 rounded-xl gold-btn text-xs sm:text-sm font-semibold">
+            ${currentLang === 'ar' ? `إضافة للسلة (${activeSize.label} • ${activeScent.nameAr}) — ${activeSize.price} EGP` : `Add to Cart — ${activeSize.price} EGP`}
+          </button>
+        </div>
+      `;
+    }
+
+    function addMassageOilToCart() {
+      const mo = storeState.massageOil;
+      const sz = mo.sizes.find(s => s.id === selectedMOSize) || mo.sizes[0];
+      const sc = mo.scents.find(s => s.id === selectedMOScent) || mo.scents[0];
+      addToCart({
+        uid: `mo-${sz.id}-${sc.id}`,
+        title: `${mo.nameAr} (${sz.label})`,
+        variant: sc.nameAr,
+        price: Number(sz.price)
+      });
+    }
+
+    // 5. Wooden Tools Renderer
+    function renderWoodenTools() {
+      const container = document.getElementById('grid-wooden-tools');
+      container.innerHTML = storeState.woodenTools.map(tool => `
+        <div class="luxury-card rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div onclick="openLightbox('${tool.img}', '${tool.nameAr}')" class="relative aspect-[4/3] bg-[#FAF7F2] cursor-pointer overflow-hidden">
+              <img src="${tool.img}" alt="${tool.nameAr}" onerror="this.src='https://placehold.co/500x400/FAF7F2/2C221E?text=eluma+Wood+Tool'" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+            </div>
+            <div class="p-4 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-sm sm:text-base font-bold text-[#2C221E]">${currentLang === 'ar' ? tool.nameAr : tool.nameEn}</h3>
+                <span class="text-sm font-bold text-[#C5A059] shrink-0">${tool.price} EGP</span>
+              </div>
+              <div class="rounded-xl bg-[#FAF7F2] p-3 border border-[#E8DFD3]">
+                <span class="text-[10px] font-bold text-[#C5A059] block mb-0.5">${currentLang === 'ar' ? 'وظيفة الأداة للجسم:' : 'Body Function:'}</span>
+                <p class="text-xs text-[#5A4B45] leading-relaxed">${currentLang === 'ar' ? tool.functionAr : tool.functionEn}</p>
+              </div>
+            </div>
+          </div>
+          <div class="p-4 pt-0">
+            <button type="button" ${!tool.inStock ? 'disabled' : ''}
+              onclick="addToCart({ uid: '${tool.id}', title: '${tool.nameAr}', variant: 'أداة خشبية طبيعية', price: ${Number(tool.price)} })"
+              class="w-full py-2.5 rounded-xl text-xs font-semibold ${tool.inStock ? 'gold-btn' : 'bg-gray-200 text-gray-500 cursor-not-allowed'}">
+              ${tool.inStock ? `إضافة للسلة — ${tool.price} EGP` : 'غير متوفر حالياً'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 6. Reed Diffusers Renderer (3 Admin-defined Scent Slots)
+    function renderReedDiffusers() {
+      const rd = storeState.reedDiffuser;
+      const container = document.getElementById('grid-reed-diffusers');
+      const filledScents = rd.scents.map((s, i) => ({
+        idx: i,
+        label: s.trim() || `الرائحة ${i + 1} (تُحدد من الإدارة)`
+      }));
+
+      container.innerHTML = `
+        <div class="lg:col-span-5 luxury-card rounded-2xl overflow-hidden flex flex-col">
+          <div onclick="openLightbox('${rd.img}', '${rd.nameAr}')" class="relative aspect-[4/3] bg-[#FAF7F2] cursor-pointer overflow-hidden">
+            <img src="${rd.img}" alt="${rd.nameAr}" onerror="this.src='https://placehold.co/600x450/FAF7F2/2C221E?text=eluma+Diffuser'" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/90 text-[11px] font-semibold text-[#2C221E] border border-[#C5A059]/40">
+              Relaxation & Calming • 100% Natural
+            </span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-[#2C221E] mb-2">${currentLang === 'ar' ? rd.nameAr : rd.nameEn}</h3>
+              <p class="text-xs sm:text-sm text-[#5A4B45] leading-relaxed">${currentLang === 'ar' ? rd.descAr : rd.descEn}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-[#E8DFD3] flex items-center justify-between">
+              <span class="text-xs text-[#6E5D56]">السعر:</span>
+              <span class="text-lg font-bold text-[#C5A059]">${rd.price} EGP</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 luxury-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5">
+          <div>
+            <label class="block text-xs font-bold text-[#2C221E] mb-2">اختاري رائحة الفواحة (3 خيارات):</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              ${filledScents.map(sc => `
+                <button type="button" onclick="selectedDiffuserScentIdx=${sc.idx}; renderReedDiffusers();"
+                  class="p-3 rounded-xl border text-xs font-semibold transition text-center ${
+                    selectedDiffuserScentIdx === sc.idx ? 'bg-[#2C221E] text-white border-[#2C221E]' : 'bg-[#FAF7F2] text-[#2C221E] border-[#E8DFD3] hover:border-[#C5A059]'
+                  }">
+                  ${sc.label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-[#FAF7F2] border border-[#E8DFD3] p-4 space-y-1.5">
+            <span class="text-[11px] font-bold text-[#C5A059] block">مميزات فواحة eluma في المنزل:</span>
+            <p class="text-xs text-[#5A4B45] leading-relaxed">
+              • نشر عطر طبيعي هادئ ومستمر بدون حرارة أو لهب.<br/>
+              • مثالية لغرف النوم، زوايا الاسترخاء، ومساحات التأمل والهدوء (Calming & Relaxation).<br/>
+              • تركيبة طبيعية 100% خالية من الكيماويات الضارة.
+            </p>
+          </div>
+
+          <button type="button" ${!rd.inStock ? 'disabled' : ''}
+            onclick="addDiffuserToCart()"
+            class="w-full py-3 rounded-xl gold-btn text-xs sm:text-sm font-semibold">
+            إضافة الفواحة للسلة (${filledScents[selectedDiffuserScentIdx].label}) — ${rd.price} EGP
+          </button>
+        </div>
+      `;
+    }
+
+    function addDiffuserToCart() {
+      const rd = storeState.reedDiffuser;
+      const label = rd.scents[selectedDiffuserScentIdx]?.trim() || `الرائحة ${selectedDiffuserScentIdx + 1}`;
+      addToCart({
+        uid: `rd-${selectedDiffuserScentIdx}`,
+        title: rd.nameAr,
+        variant: label,
+        price: Number(rd.price)
+      });
+    }
+
+    // =========================================================================
+    // CART, GIFT BOX (AUTO FREE AT 3+ ITEMS) & CHECKOUT LOGIC
+    // =========================================================================
+    function addToCart(product) {
+      const existing = cartState.items.find(i => i.uid === product.uid);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cartState.items.push({ ...product, qty: 1 });
+      }
+      saveCart();
+      renderCart();
+      showToast(`تمت إضافة "${product.title}" إلى السلة`);
+    }
+
+    function updateQty(uid, delta) {
+      const idx = cartState.items.findIndex(i => i.uid === uid);
+      if (idx === -1) return;
+      cartState.items[idx].qty += delta;
+      if (cartState.items[idx].qty <= 0) {
+        cartState.items.splice(idx, 1);
+      }
+      saveCart();
+      renderCart();
+    }
+
+    function getTotalItemCount() {
+      return cartState.items.reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function updateRitualProgress() {
+      const count = getTotalItemCount();
+      const threshold = Number(storeState.giftBoxes.freeThreshold) || 3;
+      const pct = Math.min(100, Math.round((count / threshold) * 100));
+      document.getElementById('cart-badge').textContent = count;
+      document.getElementById('ritual-counter-text').textContent = count >= threshold ? `${count} / ${threshold} (مؤهل للبوكس المجاني!)` : `${count} / ${threshold}`;
+      document.getElementById('ritual-progress-bar').style.width = `${pct}%`;
+    }
+
+    function selectGiftBox(size) {
+      cartState.giftBox = size;
+      saveCart();
+      renderCart();
+    }
+
+    function populateGovernorates() {
+      const select = document.getElementById('cust-gov');
+      const currentVal = select.value;
+      select.innerHTML = storeState.governorates.map(g => `
+        <option value="${g.id}">${currentLang === 'ar' ? g.nameAr : g.nameEn} (${g.fee} EGP)</option>
+      `).join('');
+      if (currentVal && storeState.governorates.some(g => g.id === currentVal)) {
+        select.value = currentVal;
+      }
+    }
+
+    function applyCartPromo() {
+      const input = document.getElementById('cart-promo-input').value.trim().toUpperCase();
+      const feedback = document.getElementById('cart-promo-feedback');
+      if (!input) return;
+
+      if (storeState.welcomePopup.enabled && input === storeState.welcomePopup.promoCode.toUpperCase()) {
+        cartState.appliedPromo = {
+          code: storeState.welcomePopup.promoCode,
+          percent: Number(storeState.welcomePopup.discountPercent)
+        };
+        saveCart();
+        renderCart();
+        feedback.textContent = `تم تفعيل خصم ${cartState.appliedPromo.percent}% بنجاح!`;
+        feedback.classList.remove('hidden');
+        showToast(`تم تطبيق كود الخصم (${cartState.appliedPromo.code})`);
+      } else {
+        feedback.textContent = 'كود الخصم غير صالح أو غير مفعل حالياً.';
+        feedback.classList.remove('hidden');
+      }
+    }
+
+    function renderCart() {
+      updateRitualProgress();
+      const totalItems = getTotalItemCount();
+      const threshold = Number(storeState.giftBoxes.freeThreshold) || 3;
+      const isFreeBoxUnlocked = totalItems >= threshold;
+
+      // Render Cart Items
+      const listEl = document.getElementById('cart-items-list');
+      if (cartState.items.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-8 bg-white rounded-2xl border border-[#E8DFD3] text-xs text-[#6E5D56]">سلة الطلبات فارغة حالياً — اختاري منتجاتكِ المفضلة من المتجر.</div>`;
+      } else {
+        listEl.innerHTML = cartState.items.map(item => `
+          <div class="bg-white rounded-xl p-3 border border-[#E8DFD3] flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h4 class="text-xs font-bold text-[#2C221E] truncate">${item.title}</h4>
+              <span class="text-[11px] text-[#6E5D56] block">${item.variant}</span>
+              <span class="text-xs font-semibold text-[#C5A059]">${item.price * item.qty} EGP</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="updateQty('${item.uid}', -1)" class="w-6 h-6 rounded-lg bg-[#FAF7F2] border border-[#E8DFD3] text-xs font-bold">-</button>
+              <span class="text-xs font-semibold w-5 text-center">${item.qty}</span>
+              <button onclick="updateQty('${item.uid}', 1)" class="w-6 h-6 rounded-lg bg-[#FAF7F2] border border-[#E8DFD3] text-xs font-bold">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Gift Box Section Logic
+      const statusBadge = document.getElementById('gift-box-status-badge');
+      const helperText = document.getElementById('gift-box-helper');
+      const clearBtn = document.getElementById('clear-box-btn');
+
+      if (isFreeBoxUnlocked) {
+        statusBadge.textContent = 'For Free مجاناً!';
+        statusBadge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-semibold';
+        helperText.textContent = 'مبروك! حصلتِ على علبة هدايا مجانية (For Free) لاختياركِ 3 منتجات فأكثر — اختاري المقاس المناسب:';
+      } else {
+        statusBadge.textContent = 'اختياري';
+        statusBadge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-[#EFE6D5] text-[#2C221E] font-medium';
+        helperText.textContent = `أضيفي ${threshold - totalItems} منتجات إضافية للحصول على البوكس مجاناً (For Free)، أو اختاري المقاس بسعره:`;
+      }
+
+      ['small', 'medium', 'large'].forEach(sz => {
+        const btn = document.getElementById(`box-btn-${sz}`);
+        const priceSpan = document.getElementById(`box-price-${sz}`);
+        const rawPrice = storeState.giftBoxes[`${sz}Price`];
+        const hasPrice = rawPrice !== '' && !isNaN(Number(rawPrice)) && Number(rawPrice) > 0;
+        const isSelected = cartState.giftBox === sz;
+
+        if (isFreeBoxUnlocked) {
+          // Prices disappear/disabled so user gets it For Free
+          priceSpan.textContent = 'For Free';
+          priceSpan.className = 'block text-[11px] font-bold text-emerald-700 mt-0.5';
+          btn.disabled = false;
+        } else {
+          if (hasPrice) {
+            priceSpan.textContent = `${rawPrice} EGP`;
+            priceSpan.className = 'block text-[11px] text-[#6E5D56] mt-0.5';
+            btn.disabled = false;
+          } else {
+            priceSpan.textContent = 'غير محدد';
+            priceSpan.className = 'block text-[10px] text-[#A6978E] mt-0.5';
+            btn.disabled = true;
+          }
+        }
+
+        btn.className = `box-option-btn rounded-xl border p-2.5 text-center transition ${
+          isSelected
+            ? 'border-[#C5A059] bg-[#EFE6D5]/50 text-[#2C221E] ring-1 ring-[#C5A059]'
+            : btn.disabled
+              ? 'border-[#E8DFD3] bg-gray-50 opacity-50 cursor-not-allowed'
+              : 'border-[#E8DFD3] bg-[#FAF7F2] hover:border-[#C5A059]'
+        }`;
+      });
+
+      if (cartState.giftBox) clearBtn.classList.remove('hidden');
+      else clearBtn.classList.add('hidden');
+
+      // Payment Code Text
+      document.getElementById('checkout-payment-code').textContent = storeState.paymentCodeText;
+
+      // Calculations
+      const subtotal = cartState.items.reduce((sum, i) => sum + i.price * i.qty, 0);
+      let discount = 0;
+      if (cartState.appliedPromo && subtotal > 0) {
+        discount = Math.round((subtotal * cartState.appliedPromo.percent) / 100);
+        document.getElementById('cart-discount-row').classList.remove('hidden');
+        document.getElementById('cart-discount-row').classList.add('flex');
+        document.getElementById('cart-discount-val').textContent = `- ${discount} EGP (${cartState.appliedPromo.code})`;
+      } else {
+        document.getElementById('cart-discount-row').classList.add('hidden');
+        document.getElementById('cart-discount-row').classList.remove('flex');
+      }
+
+      let boxFee = 0;
+      if (cartState.giftBox && !isFreeBoxUnlocked) {
+        const bp = Number(storeState.giftBoxes[`${cartState.giftBox}Price`]);
+        if (!isNaN(bp) && bp > 0) boxFee = bp;
+      }
+
+      const govId = document.getElementById('cust-gov').value;
+      const govObj = storeState.governorates.find(g => g.id === govId) || storeState.governorates[0];
+      const shippingFee = subtotal > 0 && govObj ? Number(govObj.fee) : 0;
+
+      const total = Math.max(0, subtotal - discount + boxFee + shippingFee);
+
+      document.getElementById('cart-subtotal').textContent = `${subtotal} EGP`;
+      document.getElementById('cart-box-val').textContent = cartState.giftBox
+        ? (isFreeBoxUnlocked ? `For Free (${cartState.giftBox.toUpperCase()})` : `${boxFee} EGP`)
+        : '0 EGP';
+      document.getElementById('cart-shipping-val').textContent = `${shippingFee} EGP`;
+      document.getElementById('cart-total').textContent = `${total} EGP`;
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        renderCart();
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function submitOrder(channel) {
+      if (cartState.items.length === 0) {
+        showToast('السلة فارغة! أضيفي منتجاً واحداً على الأقل.');
+        return;
+      }
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+      const govId = document.getElementById('cust-gov').value;
+      const govObj = storeState.governorates.find(g => g.id === govId) || storeState.governorates[0];
+
+      if (!name || !phone || !address) {
+        showToast('يرجى إدخال الاسم ورقم الهاتف والعنوان لإتمام الطلب.');
+        return;
+      }
+
+      const totalItems = getTotalItemCount();
+      const isFreeBox = totalItems >= (Number(storeState.giftBoxes.freeThreshold) || 3);
+      const totalText = document.getElementById('cart-total').textContent;
+
+      const orderRecord = {
+        id: 'ORD-' + Date.now().toString().slice(-5),
+        date: new Date().toLocaleString('ar-EG'),
+        customer: { name, phone, gov: govObj.nameAr, address },
+        items: cartState.items,
+        giftBox: cartState.giftBox ? `${cartState.giftBox.toUpperCase()} (${isFreeBox ? 'For Free' : 'Paid'})` : 'بدون بوكس',
+        promo: cartState.appliedPromo ? `${cartState.appliedPromo.code} (${cartState.appliedPromo.percent}%)` : 'لا يوجد',
+        total: totalText
+      };
+
+      // Save to Admin Orders Log
+      storeState.orders.unshift(orderRecord);
+      saveState();
+
+      const lines = [
+        `طلب جديد من متجر eluma (${orderRecord.id})`,
+        `الاسم: ${name}`,
+        `الموبايل: ${phone}`,
+        `المحافظة: ${govObj.nameAr} (التوصيل 3 - 5 أيام)`,
+        `العنوان: ${address}`,
+        `--- المنتجات ---`,
+        ...cartState.items.map(i => `• ${i.title} [${i.variant}] × ${i.qty} = ${i.price * i.qty} EGP`),
+        `علبة الهدايا: ${orderRecord.giftBox}`,
+        `كود الخصم: ${orderRecord.promo}`,
+        `الإجمالي النهائي: ${totalText}`
+      ].join('\n');
+
+      if (channel === 'whatsapp') {
+        const waNum = storeState.social.whatsapp.replace(/[^0-9]/g, '');
+        window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(lines)}`, '_blank');
+      } else {
+        const mailto = `mailto:${encodeURIComponent(storeState.social.adminEmail)}?subject=${encodeURIComponent('طلب جديد eluma - ' + orderRecord.id)}&body=${encodeURIComponent(lines)}`;
+        window.open(mailto, '_blank');
+      }
+
+      showToast('تم تسجيل طلبكِ بنجاح وإرساله!');
+    }
+
+    // =========================================================================
+    // LANGUAGE TOGGLE (ARABIC RTL <-> ENGLISH LTR)
+    // =========================================================================
+    function toggleLanguage() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('lang-toggle-label').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+      document.getElementById('header-greeting').textContent = currentLang === 'ar' ? 'أهلاً بكِ في عالم eluma' : 'Welcome to the world of eluma';
+
+      const dict = {
+        ar: {
+          catMassageCandles: 'شموع المساج',
+          catArtisticCandles: 'الشموع التشكيلية',
+          catStandardCandles: 'الشموع الأساسية',
+          catMassageOils: 'زيوت المساج',
+          catWoodenTools: 'الأدوات الخشبية',
+          catReedDiffusers: 'الفواحات بالعيدان',
+          galleryStripTitle: 'لقطات من عالم eluma',
+          ritualTitle: 'نسّقي طقسكِ الهادئ في خطوة',
+          cartTitle: 'السلة'
+        },
+        en: {
+          catMassageCandles: 'Massage Candles',
+          catArtisticCandles: 'Artistic Candles',
+          catStandardCandles: 'Standard Candles',
+          catMassageOils: 'Massage Oils',
+          catWoodenTools: 'Wooden Tools',
+          catReedDiffusers: 'Reed Diffusers',
+          galleryStripTitle: 'eluma Visual Showcase',
+          ritualTitle: 'Curate Your Calm Ritual',
+          cartTitle: 'Cart'
+        }
+      };
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[currentLang][key]) el.textContent = dict[currentLang][key];
+      });
+
+      renderAll();
+    }
+
+    // =========================================================================
+    // ADMIN PORTAL & AUTHENTICATION
+    // =========================================================================
+    function handleAdminLockClick() {
+      if (isAdmin) openAdminPanel();
+      else {
+        const modal = document.getElementById('admin-login-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeAdminLogin() {
+      const modal = document.getElementById('admin-login-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function attemptAdminLogin() {
+      const u = document.getElementById('login-username').value.trim();
+      const p = document.getElementById('login-password').value.trim();
+      if (u === storeState.adminCredentials.username && p === storeState.adminCredentials.password) {
+        isAdmin = true;
+        sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+        closeAdminLogin();
+        updateAdminUIState();
+        openAdminPanel();
+        showToast('تم تسجيل الدخول إلى إدارة متجر eluma بنجاح');
+      } else {
+        showToast('اسم المستخدم أو كلمة المرور غير صحيحة');
+      }
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      closeAdminPanel();
+      updateAdminUIState();
+      showToast('تم تسجيل الخروج من وضع الإدارة');
+    }
+
+    function updateAdminUIState() {
+      const pill = document.getElementById('admin-active-pill');
+      if (isAdmin) {
+        pill.classList.remove('hidden');
+        pill.classList.add('inline-flex');
+      } else {
+        pill.classList.add('hidden');
+        pill.classList.remove('inline-flex');
+      }
+    }
+
+    function openAdminPanel() {
+      if (!isAdmin) return;
+      document.getElementById('admin-dashboard-modal').classList.remove('hidden');
+      switchAdminTab(currentAdminTab);
+    }
+
+    function closeAdminPanel() {
+      document.getElementById('admin-dashboard-modal').classList.add('hidden');
+      renderAll();
+    }
+
+    function switchAdminTab(tab) {
+      currentAdminTab = tab;
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tab) {
+          btn.className = 'admin-tab-btn px-3.5 py-1.5 rounded-full bg-[#2C221E] text-white font-medium';
+        } else {
+          btn.className = 'admin-tab-btn px-3.5 py-1.5 rounded-full bg-[#FAF7F2] text-[#2C221E]';
+        }
+      });
+
+      const container = document.getElementById('admin-tab-content');
+
+      if (tab === 'products') {
+        container.innerHTML = `
+          <!-- Massage Candle Prices & Stock -->
+          <div class="bg-white p-4 rounded-2xl border border-[#E8DFD3] space-y-3">
+            <h3 class="text-sm font-bold text-[#2C221E]">1. شموع المساج (الأسعار، الصورة، وتوفر الروائح)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] text-[#6E5D56] mb-1">رابط صورة شمعة المساج أو رفع صورة:</label>
+                <input type="text" value="${storeState.massageCandle.img}" onchange="storeState.massageCandle.img=this.value; saveState();" class="w-full rounded-xl border border-[#E8DFD3] px-3 py-1.5 text-xs mb-1.5" />
+                <input type="file" accept="image/*" onchange="handleImageUpload(event, url => { storeState.massageCandle.img=url; saveState(); switchAdminTab('products'); })" class="text-[11px]" />
+              </div>
+              <div class="space-y-2">
+                <label class="block text-[11px] text-[#6E5D56]">أسعار المقاسات (EGP):</label>
+                ${storeState.massageCandle.sizes.map((sz, i) => `
+                  <div class="flex items-center gap-2 text-xs">
+                    <span class="w-14 font-semibold">${sz.label}</span>
+                    <input type="number" value="${sz.price}" onchange="storeState.massageCandle.sizes[${i}].price=Number(this.value); saveState();" class="w-24 rounded-lg border border-[#E8DFD3] px-2 py-1" />
+                    <label class="flex items-center gap-1"><input type="checkbox" ${sz.inStock ? 'checked' : ''} onchange="storeState.massageCandle.sizes[${i}].inStock=this.checked; saveState();" /> متوفر</label>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Artistic Candles (6 Slots) -->
+          <div class="bg-white p-4 rounded-2xl border border-[#E8DFD3] space-y-3">
+            <h3 class="text-sm font-bold text-[#2C221E]">2. الشموع التشكيلية (6 شموع + 6 روائح)</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-6 gap-2">
+              ${storeState.artisticCandleScents.map((s, i) => `
+                <input type="text" value="${s}" onchange="storeState.artisticCandleScents[${i}]=this.value; saveState();" class="rounded-lg border border-[#E8DFD3] px-2 py-1 text-xs" placeholder="رائحة ${i+1}" />
+              `).join('')}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+              ${storeState.artisticCandles.map((c, i) => `
+                <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#E8DFD3] space-y-2 text-xs">
+                  <div class="flex justify-between font-bold"><span>شمعة تشكيلية #${i+1}</span><label><input type="checkbox" ${c.inStock ? 'checked' : ''} onchange="storeState.artisticCandles[${i}].inStock=this.checked; saveState();" /> متوفر</label></div>
+                  <input type="text" placeholder="اسم الشمعة" value="${c.name}" onchange="storeState.artisticCandles[${i}].name=this.value; saveState();" class="w-full rounded-lg border border-[#E8DFD3] bg-white px-2.5 py-1.5" />
+                  <input type="number" placeholder="السعر (EGP)" value="${c.price}" onchange="storeState.artisticCandles[${i}].price=this.value; saveState();" class="w-full rounded-lg border border-[#E8DFD3] bg-white px-2.5 py-1.5" />
+                  <textarea rows="2" placeholder="وصف الشمعة..." onchange="storeState.artisticCandles[${i}].description=this.value; saveState();" class="w-full rounded-lg border border-[#E8DFD3] bg-white px-2.5 py-1.5">${c.description}</textarea>
+                  <input type="file" accept="image/*" onchange="handleImageUpload(event, url => { storeState.artisticCandles[${i}].img=url; saveState(); showToast('تم رفع الصورة'); })" class="text-[11px]" />
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Standard Candles (6 Slots) -->
+          <div class="bg-white p-4 rounded-2xl border border-[#E8DFD3] space-y-3">
+            <h3 class="text-sm font-bold text-[#2C221E]">3. الشموع الأساسية (6 شموع + 6 روائح)</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-6 gap-2">
+              ${storeState.standardCandleScents.map((s, i) => `
+                <input type="text" value="${s}" onchange="storeState.standardCandleScents[${i}]=this.value; saveState();" class="rounded-lg border border-[#E8DFD3] px-2 py-1 text-xs" placeholder="رائحة ${i+1}" />
+              `).join('')}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+              ${storeState.standardCandles.map((c, i) => `
+                <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#E8DFD3] space-y-2 text-xs">
+                  <div class="flex justify-between font-bold"><span>شمعة أساسية #${i+1}</span><label><input type="checkbox" ${c.inStock ? 'checked' : ''} onchange="storeState.standardCandles[${i}].inStock=this.checked; saveState();" /> متوفر</label></div>
+                  <input type="text" placeholder="اسم الشمعة" value="${c.name}" onchange="storeState.standardCandles[${i}].name=this.value; saveState();" class="w-full rounded-lg border border-[#E8DFD3] bg-white px-2.5 py-1.5" />
+                  <input type="number" placeholder="السعر (EGP)" value="${c.price}" onchange="storeState.standardCandles[${i}].price=this.value; saveState();" class="w-full rounded-lg border border-[#E8DFD3] bg-white px-2.5 py-1.5" />
+                  <textarea rows="2" placeholder="وصف الشمعة..." onchange="storeState.standardCandles[${i}].description=this.value; saveState();" class="w-full rounded-lg border border-[#E8DFD3] bg-white px-2.5 py-1.5">${c.description}</textarea>
+                  <input type="file" accept="image/*" onchange="handleImageUpload(event, url => { storeState.standardCandles[${i}].img=url; saveState(); showToast('تم رفع الصورة'); })" class="text-[11px]" />
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Reed Diffuser 3 Scents & Price -->
+          <div class="bg-white p-4 rounded-2xl border border-[#E8DFD3] space-y-3">
+            <h3 class="text-sm font-bold text-[#2C221E]">6. الفواحات بالعيدان (السعر + 3 روائح)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
+              <input type="number" value="${storeState.reedDiffuser.price}" onchange="storeState.reedDiffuser.price=Number(this.value); saveState();" placeholder="السعر" class="rounded-lg border border-[#E8DFD3] px-2.5 py-1.5" />
+              ${storeState.reedDiffuser.scents.map((s, i) => `
+                <input type="text" value="${s}" placeholder="الرائحة رقم ${i+1}" onchange="storeState.reedDiffuser.scents[${i}]=this.value; saveState();" class="rounded-lg border border-[#E8DFD3] px-2.5 py-1.5" />
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (tab === 'gallery') {
+        container.innerHTML = `
+          <div class="bg-white p-4 rounded-2xl border border-[#E8DFD3] space-y-4">
+            <h3 class="text-sm font-bold text-[#2C221E]">تعديل صور شريط اللقطات التصويرية (4 صور)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${storeState.showcaseStrip.map((item, i) => `
+                <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#E8DFD3] space-y-2 text-xs">
+                  <img src="${item.img}" class="w-full h-32 object-cover rounded-lg" />
+                  <input type="text" value="${item.title}" onchange="storeState.showcaseStrip[${i}].title=this.value; saveState();" class="w-full rounded-lg border border-[#E8DFD3] bg-white px-2.5 py-1.5" />
+                  <input type="file" accept="image/*" onchange="handleImageUpload(event, url => { storeState.showcaseStrip[${i}].img=url; saveState(); switchAdminTab('gallery'); })" />
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (tab === 'promo') {
+        container.innerHTML = `
+          <div class="bg-white p-4 rounded-2xl border border-[#E8DFD3] space-y-3 text-xs">
+            <h3 class="text-sm font-bold text-[#2C221E]">إعدادات نافذة الترحيب والخصم الموسمي (15%)</h3>
+            <label class="flex items-center gap-2 font-semibold">
+              <input type="checkbox" ${storeState.welcomePopup.enabled ? 'checked' : ''} onchange="storeState.welcomePopup.enabled=this.checked; saveState();" />
+              تفعيل نافذة الترحيب وكود الخصم (يمكنكِ إيقافها أو تشغيلها حسب الموسم)
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block mb-1 text-[#6E5D56]">نسبة الخصم (%):</label>
+                <input type="number" value="${storeState.welcomePopup.discountPercent}" onchange="storeState.welcomePopup.discountPercent=Number(this.value); saveState();" class="w-full rounded-xl border border-[#E8DFD3] px-3 py-2" />
+              </div>
+              <div>
+                <label class="block mb-1 text-[#6E5D56]">كود الخصم (Promo Code):</label>
+                <input type="text" value="${storeState.welcomePopup.promoCode}" onchange="storeState.welcomePopup.promoCode=this.value.toUpperCase(); saveState();" class="w-full rounded-xl border border-[#E8DFD3] px-3 py-2 uppercase" />
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-4 rounded-2xl border border-[#E8DFD3] space-y-3 text-xs">
+            <h3 class="text-sm font-bold text-[#2C221E]">أسعار علب الهدايا (تُصبح For Free تلقائياً عند 3 منتجات)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block mb-1 text-[#6E5D56]">سعر Small Box (EGP):</label>
+                <input type="number" placeholder="اتركيه فارغاً أو اكتبي السعر" value="${storeState.giftBoxes.smallPrice}" onchange="storeState.giftBoxes.smallPrice=this.value; saveState();" class="w-full rounded-xl border border-[#E8DFD3] px-3 py-2" />
+              </div>
+              <div>
+                <label class="block mb-1 text-[#6E5D56]">سعر Medium Box (EGP):</label>
+                <input type="number" placeholder="اتركيه فارغاً أو اكتبي السعر" value="${storeState.giftBoxes.mediumPrice}" onchange="storeState.giftBoxes.mediumPrice=this.value; saveState();" class="w-full rounded-xl border border-[#E8DFD3] px-3 py-2" />
+              </div>
+              <div>
+                <label class="block mb-1 text-[#6E5D56]">سعر Large Box (EGP):</label>
+                <input type="number" placeholder="اتركيه فارغاً أو اكتبي السعر" value="${storeState.giftBoxes.largePrice}" onchange="storeState.giftBoxes.largePrice=this.value; saveState();" class="w-full rounded-xl border border-[#E8DFD3] px-3 py-2" />
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (tab === 'shipping') {
+        container.innerHTML = `
+          <div class="bg-white p-4 rounded-2xl border border-[#E8DFD3] space-y-3 text-xs">
+            <h3 class="text-sm font-bold text-[#2C221E]">المحافظات وأسعار التوصيل (مدة التوصيل 3 - 5 أيام)</h3>
+            <div class="space-y-2">
+              ${storeState.governorates.map((g, i) => `
+                <div class="flex items-center gap-2">
+                  <input type="text" value="${g.nameAr}" onchange="storeState.governorates[${i}].nameAr=this.value; saveState();" class="flex-1 rounded-lg border border-[#E8DFD3] px-2.5 py-1.5" />
+                  <input type="number" value="${g.fee}" onchange="storeState.governorates[${i}].fee=Number(this.value); saveState();" class="w-28 rounded-lg border border-[#E8DFD3] px-2.5 py-1.5" />
+                  <button onclick="storeState.governorates.splice(${i},1); saveState(); switchAdminTab('shipping');" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600">حذف</button>
+                </div>
+              `).join('')}
+            </div>
+            <div class="flex gap-2 pt-2 border-t border-[#E8DFD3]">
+              <input id="new-gov-name" type="text" placeholder="اسم محافظة جديدة" class="flex-1 rounded-lg border border-[#E8DFD3] px-2.5 py-1.5" />
+              <input id="new-gov-fee" type="number" placeholder="سعر الشحن" class="w-28 rounded-lg border border-[#E8DFD3] px-2.5 py-1.5" />
+              <button onclick="addNewGov()" class="px-4 py-1.5 rounded-lg gold-btn">إضافة محافظة</button>
+            </div>
+          </div>
+
+          <div class="bg-white p-4 rounded-2xl border border-[#E8DFD3] space-y-2 text-xs">
+            <h3 class="text-sm font-bold text-[#2C221E]">كود الدفع / بيانات التحويل</h3>
+            <textarea rows="2" onchange="storeState.paymentCodeText=this.value; saveState();" class="w-full rounded-xl border border-[#E8DFD3] p-2.5">${storeState.paymentCodeText}</textarea>
+          </div>
+        `;
+      } else if (tab === 'orders') {
+        container.innerHTML = `
+          <div class="bg-white p-4 rounded-2xl border border-[#E8DFD3] space-y-3 text-xs">
+            <h3 class="text-sm font-bold text-[#2C221E]">سجل الطلبات الواردة (${storeState.orders.length})</h3>
+            ${storeState.orders.length === 0 ? '<p class="text-[#6E5D56]">لا توجد طلبات مسجلة بعد.</p>' : storeState.orders.map(o => `
+              <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#E8DFD3] space-y-1">
+                <div class="flex justify-between font-bold text-[#2C221E]">
+                  <span>${o.id} — ${o.customer.name} (${o.customer.phone})</span>
+                  <span class="text-[#C5A059]">${o.total}</span>
+                </div>
+                <p class="text-[#6E5D56]">${o.customer.gov} — ${o.customer.address} | ${o.date}</p>
+                <p>البوكس: ${o.giftBox} | الخصم: ${o.promo}</p>
+                <ul class="list-disc pr-4 text-[#5A4B45]">
+                  ${o.items.map(it => `<li>${it.title} (${it.variant}) × ${it.qty}</li>`).join('')}
+                </ul>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (tab === 'settings') {
+        container.innerHTML = `
+          <div class="bg-white p-4 rounded-2xl border border-[#E8DFD3] space-y-3 text-xs">
+            <h3 class="text-sm font-bold text-[#2C221E]">روابط التواصل وقسم About</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="block mb-1">رقم الواتساب (بالكود الدولي):</label><input type="text" value="${storeState.social.whatsapp}" onchange="storeState.social.whatsapp=this.value; saveState();" class="w-full rounded-xl border border-[#E8DFD3] px-3 py-2" /></div>
+              <div><label class="block mb-1">إيميل استقبال الطلبات (Gmail):</label><input type="email" value="${storeState.social.adminEmail}" onchange="storeState.social.adminEmail=this.value; saveState();" class="w-full rounded-xl border border-[#E8DFD3] px-3 py-2" /></div>
+              <div><label class="block mb-1">رابط إنستغرام:</label><input type="text" value="${storeState.social.instagram}" onchange="storeState.social.instagram=this.value; saveState();" class="w-full rounded-xl border border-[#E8DFD3] px-3 py-2" /></div>
+              <div><label class="block mb-1">رابط فيسبوك:</label><input type="text" value="${storeState.social.facebook}" onchange="storeState.social.facebook=this.value; saveState();" class="w-full rounded-xl border border-[#E8DFD3] px-3 py-2" /></div>
+            </div>
+            <div>
+              <label class="block mb-1">نص قسم About في أسفل الصفحة:</label>
+              <textarea rows="3" onchange="storeState.aboutText=this.value; saveState();" class="w-full rounded-xl border border-[#E8DFD3] p-2.5">${storeState.aboutText}</textarea>
+            </div>
+          </div>
+
+          <div class="bg-white p-4 rounded-2xl border border-[#E8DFD3] space-y-3 text-xs">
+            <h3 class="text-sm font-bold text-[#2C221E]">تغيير اسم المستخدم وكلمة المرور</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="block mb-1">اسم المستخدم الجديد:</label><input type="text" value="${storeState.adminCredentials.username}" onchange="storeState.adminCredentials.username=this.value; saveState();" class="w-full rounded-xl border border-[#E8DFD3] px-3 py-2" /></div>
+              <div><label class="block mb-1">كلمة المرور الجديدة:</label><input type="text" value="${storeState.adminCredentials.password}" onchange="storeState.adminCredentials.password=this.value; saveState();" class="w-full rounded-xl border border-[#E8DFD3] px-3 py-2" /></div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function addNewGov() {
+      const name = document.getElementById('new-gov-name').value.trim();
+      const fee = Number(document.getElementById('new-gov-fee').value);
+      if (!name || isNaN(fee)) return;
+      storeState.governorates.push({
+        id: 'gov-' + Date.now(),
+        nameAr: name,
+        nameEn: name,
+        fee
+      });
+      saveState();
+      switchAdminTab('shipping');
+    }
+
+    function handleImageUpload(event, callback) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => callback(e.target.result);
+      reader.readAsDataURL(file);
+    }
+
+    function exportStoreBackup() {
+      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(storeState, null, 2));
+      const a = document.createElement('a');
+      a.href = dataStr;
+      a.download = `eluma-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year-span').textContent = new Date().getFullYear();
+      renderAll();
+      initWelcomePopup();
+
+      // Support ?admin=eluma URL parameter as well as discreet footer lock
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('admin') === 'eluma') {
+        handleAdminLockClick();
+      }
+    });
+  </script>
+</body>
+</html>
